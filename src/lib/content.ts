@@ -47,6 +47,7 @@ export type Settings = {
   careCard?: {eyebrow?: string; headline?: string; line?: string; image?: Image}
   announcement?: string
   about?: any[]
+  resume?: any[]
   linkedin?: string
   email?: string
   seoDescription?: string

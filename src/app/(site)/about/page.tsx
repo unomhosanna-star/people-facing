@@ -20,6 +20,11 @@ export default async function About() {
             <Icon.linkedin size={17} /> LinkedIn
           </a>
         )}
+        {s.resume?.length ? (
+          <a href="/resume" className="btn btn-ghost">
+            Résumé
+          </a>
+        ) : null}
         {s.email && (
           <a href={`mailto:${s.email}`} className="btn btn-ghost">
             Get in touch

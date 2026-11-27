@@ -4,7 +4,7 @@
 // Source: the case files from the previous site (scripts/legacy), converted as-is.
 import {writeFileSync, mkdirSync} from 'node:fs'
 import {SEED} from './legacy/seed.mjs'
-import {WORK} from './legacy/fallback.mjs'
+import {WORK, RESUME} from './legacy/fallback.mjs'
 
 let n = 0
 const key = () => `k${(n++).toString(36)}`
@@ -82,6 +82,33 @@ function convert(blocks) {
         break
       }
     }
+  }
+  return out
+}
+
+// Very small HTML -> Portable Text converter for the résumé (h2, h3, p, ul/li, strong, em).
+function htmlToPT(html) {
+  const out = []
+  const inline = (frag) => {
+    const markDefs = []
+    const children = []
+    const re = /<(strong|em|b|i)>(.*?)<\/\1>|([^<]+)|<[^>]+>/g
+    let m
+    while ((m = re.exec(frag))) {
+      const dec = (t) => t.replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+      if (m[1]) children.push({_type: 'span', _key: key(), text: dec(m[2].replace(/<[^>]+>/g, '')), marks: [/^(strong|b)$/.test(m[1]) ? 'strong' : 'em']})
+      else if (m[3]) children.push({_type: 'span', _key: key(), text: dec(m[3]), marks: []})
+    }
+    return {markDefs, children: children.length ? children : [{_type: 'span', _key: key(), text: '', marks: []}]}
+  }
+  const re = /<(h2|h3|p|li)[^>]*>([\s\S]*?)<\/\1>/g
+  let m
+  while ((m = re.exec(html))) {
+    const tag = m[1]
+    const style = tag === 'h2' ? 'h2' : tag === 'h3' ? 'h3' : 'normal'
+    const b = {_type: 'block', _key: key(), style, ...inline(m[2])}
+    if (tag === 'li') Object.assign(b, {listItem: 'bullet', level: 1})
+    out.push(b)
   }
   return out
 }
@@ -202,6 +229,7 @@ const settings = {
     block('normal', [{text: {content: 'People Facing is a hospitality suite exploring better service delivery systems, at the scale of an organization and at the scale of a dinner table.'}}]),
     block('normal', [{text: {content: 'It’s built and written by Hosanna Unom, an operations professional with 7+ years across luxury residential, hospitality, consulting and events. She uses hospitality as a tool for business growth: finding the friction in customer touchpoints, figuring out what’s causing it, and building the processes and tools that fix it.'}}]),
   ],
+  resume: htmlToPT(RESUME),
   linkedin: 'https://www.linkedin.com/in/hosannaunom',
   email: 'unomhosanna@gmail.com',
   libraryPage: {eyebrow: 'Explore', title: 'The Library', line: 'Resources, tools and ideas across service and everyday hospitality.'},

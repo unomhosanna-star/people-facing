@@ -57,7 +57,15 @@ function ImportLaunch() {
       const existing: string[] = await client.fetch('*[_id in $ids]._id', {ids: docs.map((d) => d._id)})
       for (const d of docs) {
         if (existing.includes(d._id)) {
-          say(`Skipped “${d.title ?? 'Site settings'}” (already here)`)
+          // Already here: only fill in fields that are new since the last import. Never overwrites.
+          const current = await client.getDocument(d._id)
+          const missing = Object.fromEntries(Object.entries(d).filter(([k]) => !k.startsWith('_') && current?.[k] === undefined))
+          if (Object.keys(missing).length) {
+            await client.patch(d._id).setIfMissing(await materialize(missing)).commit()
+            say(`Added new fields to “${d.title ?? 'Site settings'}”: ${Object.keys(missing).join(', ')}`)
+          } else {
+            say(`Skipped “${d.title ?? 'Site settings'}” (already up to date)`)
+          }
           continue
         }
         say(`Adding “${d.title ?? 'Site settings'}”…`)
