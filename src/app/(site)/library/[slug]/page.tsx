@@ -1,15 +1,10 @@
 import type {Metadata} from 'next'
 import {notFound} from 'next/navigation'
-import {getSettings, getItem, getItems} from '@/lib/content'
+import {getSettings, getItem} from '@/lib/content'
 import {imageUrl} from '@/sanity/client'
 import {ItemView} from '@/components/item-view'
 
-export const revalidate = 60
-export const dynamicParams = true
-
-export async function generateStaticParams() {
-  return (await getItems()).map((i) => ({slug: i.slug}))
-}
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({params}: {params: Promise<{slug: string}>}): Promise<Metadata> {
   const {slug} = await params

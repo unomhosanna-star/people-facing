@@ -61,6 +61,17 @@ export const settings = defineType({
     {...pageCopy('videosPage', 'Videos page'), group: 'pages'},
     {...pageCopy('savedPage', 'Saved page'), group: 'pages'},
     defineField({
+      name: 'navLabels',
+      title: 'Menu labels',
+      type: 'object',
+      group: 'pages',
+      options: {collapsible: true, collapsed: true},
+      fields: [
+        ['home', 'Home'], ['systems', 'Service systems'], ['care', 'Care & gathering'], ['library', 'Library'],
+        ['caseStudies', 'Case studies'], ['tools', 'Tools & apps'], ['templates', 'Templates'], ['videos', 'Videos'], ['saved', 'Saved'],
+      ].map(([name, title]) => ({name, title, type: 'string'})),
+    }),
+    defineField({
       name: 'sectionNames',
       title: 'Section headings',
       type: 'object',

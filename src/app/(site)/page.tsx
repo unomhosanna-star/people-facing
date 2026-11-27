@@ -5,7 +5,7 @@ import {imageUrl} from '@/sanity/client'
 import {ItemCard, SectionHead} from '@/components/cards'
 import {SearchBar} from '@/components/search-bar'
 
-export const revalidate = 60
+export const dynamic = 'force-dynamic'
 
 function PathCard({
   href,

@@ -59,10 +59,10 @@ export type Settings = {
   savedPage?: PageCopy
   sectionNames?: Record<string, string>
   unfinishedMessage?: string
+  navLabels?: Record<string, string>
 }
 export type PageCopy = {eyebrow?: string; title?: string; line?: string}
 
-const REVALIDATE = 60 // seconds: how quickly a publish shows up on the site
 
 const listFields = groq`_id, kind, title, "slug": slug.current, side, summary, cover, status, publishedAt, featured, order, tags, access, price, highlights`
 
@@ -88,7 +88,7 @@ const seedSort = (a: Item, b: Item) =>
 async function fetchSanity<T>(query: string, params: Record<string, unknown> = {}): Promise<T | null> {
   if (!client) return null
   try {
-    return await client.fetch<T>(query, params, {next: {revalidate: REVALIDATE, tags: ['sanity']}})
+    return await client.fetch<T>(query, params, {cache: 'no-store'})
   } catch (e) {
     console.error('Sanity fetch failed', e)
     return null

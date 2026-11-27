@@ -3,7 +3,7 @@ import {getSettings} from '@/lib/content'
 import {RichText} from '@/components/rich-text'
 import {Icon} from '@/components/icons'
 
-export const revalidate = 60
+export const dynamic = 'force-dynamic'
 export const metadata = {title: 'Résumé · Hosanna Unom'}
 
 export default async function Resume() {

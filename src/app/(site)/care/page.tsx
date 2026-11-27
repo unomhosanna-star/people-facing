@@ -1,7 +1,7 @@
 import {getItems, getSettings} from '@/lib/content'
 import {World} from '@/components/world'
 
-export const revalidate = 60
+export const dynamic = 'force-dynamic'
 export const metadata = {title: 'Care, gatherings & everyday hospitality'}
 
 export default async function Care() {

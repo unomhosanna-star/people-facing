@@ -1,7 +1,7 @@
 import {getItems, getSettings} from '@/lib/content'
 import {Library, PageHead} from '@/components/library'
 
-export const revalidate = 60
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata() {
   return {title: (await getSettings()).videosPage?.title}

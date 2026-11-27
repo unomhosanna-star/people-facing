@@ -2,7 +2,7 @@ import {getItems, getSettings} from '@/lib/content'
 import {PageHead} from '@/components/library'
 import {SavedList} from '@/components/saved-list'
 
-export const revalidate = 60
+export const dynamic = 'force-dynamic'
 export const metadata = {title: 'Saved', robots: {index: false}}
 
 export default async function Saved() {

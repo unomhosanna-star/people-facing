@@ -238,6 +238,10 @@ const settings = {
   templatesPage: {eyebrow: 'Customize', title: 'Templates', line: 'Invitations, programs, cards and printables to copy and make your own.'},
   videosPage: {eyebrow: 'Watch', title: 'Videos', line: 'Short lessons, field notes and systems perspectives.'},
   savedPage: {eyebrow: 'Yours', title: 'Saved', line: 'Everything you’ve bookmarked, kept in this browser.'},
+  navLabels: {
+    home: 'Home', systems: 'Service systems', care: 'Care & gathering', library: 'Library',
+    caseStudies: 'Case studies', tools: 'Tools & apps', templates: 'Templates', videos: 'Videos', saved: 'Saved',
+  },
   sectionNames: {
     systemsCaseStudies: 'Case studies',
     systemsBuilds: 'Product builds & tools',

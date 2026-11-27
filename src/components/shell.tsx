@@ -7,16 +7,16 @@ import {Icon, Mark} from './icons'
 import {SearchPalette, type SearchEntry} from './search'
 import {useSaved} from './save'
 
-const NAV = [
-  {href: '/', label: 'Home', icon: Icon.home},
-  {href: '/systems', label: 'Service systems', icon: Icon.compass},
-  {href: '/care', label: 'Care & gathering', icon: Icon.card},
-  {href: '/library', label: 'Library', icon: Icon.library},
-  {href: '/case-studies', label: 'Case studies', icon: Icon.file},
-  {href: '/tools', label: 'Tools & apps', icon: Icon.layers},
-  {href: '/templates', label: 'Templates', icon: Icon.card},
-  {href: '/videos', label: 'Videos', icon: Icon.play},
-  {href: '/saved', label: 'Saved', icon: Icon.bookmark},
+const NAV_BASE = [
+  {key: 'home', href: '/', label: 'Home', icon: Icon.home},
+  {key: 'systems', href: '/systems', label: 'Service systems', icon: Icon.compass},
+  {key: 'care', href: '/care', label: 'Care & gathering', icon: Icon.card},
+  {key: 'library', href: '/library', label: 'Library', icon: Icon.library},
+  {key: 'caseStudies', href: '/case-studies', label: 'Case studies', icon: Icon.file},
+  {key: 'tools', href: '/tools', label: 'Tools & apps', icon: Icon.layers},
+  {key: 'templates', href: '/templates', label: 'Templates', icon: Icon.card},
+  {key: 'videos', href: '/videos', label: 'Videos', icon: Icon.play},
+  {key: 'saved', href: '/saved', label: 'Saved', icon: Icon.bookmark},
 ]
 
 const SearchCtx = createContext<() => void>(() => {})
@@ -27,7 +27,8 @@ function isActive(path: string, href: string) {
   return path === href || path.startsWith(href + '/')
 }
 
-export function Shell({children, modal, index, announcement}: {children: React.ReactNode; modal: React.ReactNode; index: SearchEntry[]; announcement?: string}) {
+export function Shell({children, modal, index, announcement, labels = {}}: {children: React.ReactNode; modal: React.ReactNode; index: SearchEntry[]; announcement?: string; labels?: Record<string, string>}) {
+  const NAV = NAV_BASE.map((n) => ({...n, label: labels[n.key] || n.label}))
   const path = usePathname()
   const [searchOpen, setSearchOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
