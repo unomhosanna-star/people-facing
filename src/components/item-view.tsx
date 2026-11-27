@@ -14,7 +14,7 @@ function fmtDate(d?: string) {
   return new Date(d).toLocaleDateString('en-US', {month: 'long', year: 'numeric'})
 }
 
-export function ItemView({item, inModal = false}: {item: Item; inModal?: boolean}) {
+export function ItemView({item, inModal = false, unfinishedMessage}: {item: Item; inModal?: boolean; unfinishedMessage?: string}) {
   const cover = imageUrl(item.cover, 1800)
   const toc = headingsOf(item.body)
   const side = SIDES.find((s) => s.value === item.side)
@@ -135,7 +135,7 @@ export function ItemView({item, inModal = false}: {item: Item; inModal?: boolean
           <div>
             <p className="eyebrow text-cobalt">{item.status === 'inDevelopment' ? 'In development' : 'Coming soon'}</p>
             <p className="mt-2 max-w-[52ch] font-serif text-2xl leading-snug">
-              This is being built carefully, one piece at a time. Save it and it’ll be waiting for you here when it’s ready.
+              {unfinishedMessage}
             </p>
           </div>
           <SaveButton id={item._id} title={item.title} variant="button" />

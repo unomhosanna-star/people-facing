@@ -50,7 +50,16 @@ export type Settings = {
   linkedin?: string
   email?: string
   seoDescription?: string
+  libraryPage?: PageCopy
+  caseStudiesPage?: PageCopy
+  toolsPage?: PageCopy
+  templatesPage?: PageCopy
+  videosPage?: PageCopy
+  savedPage?: PageCopy
+  sectionNames?: Record<string, string>
+  unfinishedMessage?: string
 }
+export type PageCopy = {eyebrow?: string; title?: string; line?: string}
 
 const REVALIDATE = 60 // seconds: how quickly a publish shows up on the site
 
@@ -111,8 +120,13 @@ export async function getSettings(): Promise<Settings> {
   const live = await fetchSanity<Settings>(SETTINGS)
   const base = seed.settings as Settings
   if (!live) return base
-  // Anything left empty in the dashboard keeps its launch default.
-  const merged: any = {...base}
-  for (const [k, v] of Object.entries(live)) if (v !== null && v !== undefined && v !== '') merged[k] = v
-  return merged
+  // Anything left empty in the dashboard keeps its launch default (field by field).
+  const merge = (a: any, b: any): any => {
+    if (b === null || b === undefined || b === '') return a
+    if (typeof b !== 'object' || Array.isArray(b) || b.asset || b._seedSrc || !a || typeof a !== 'object') return b
+    const out: any = {...a}
+    for (const [k, v] of Object.entries(b)) out[k] = merge(a[k], v)
+    return out
+  }
+  return merge(base, live)
 }

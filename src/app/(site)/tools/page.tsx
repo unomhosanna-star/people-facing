@@ -1,14 +1,17 @@
-import {getItems} from '@/lib/content'
+import {getItems, getSettings} from '@/lib/content'
 import {Library, PageHead} from '@/components/library'
 
 export const revalidate = 60
-export const metadata = {title: 'Tools & apps'}
+
+export async function generateMetadata() {
+  return {title: (await getSettings()).toolsPage?.title}
+}
 
 export default async function Page() {
-  const items = await getItems()
+  const [items, s] = await Promise.all([getItems(), getSettings()])
   return (
     <div className="mx-auto max-w-[1240px]">
-      <PageHead eyebrow="Use" title="Tools & apps" line="Practical tools to diagnose, design, plan and deliver better experiences." />
+      <PageHead {...s.toolsPage} title={s.toolsPage?.title ?? ''} />
       <Library items={items} presetKinds={['tool', 'build']} />
     </div>
   )

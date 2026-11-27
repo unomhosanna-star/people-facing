@@ -6,6 +6,7 @@ export const metadata = {title: 'Service delivery systems'}
 
 export default async function Systems() {
   const [items, s] = await Promise.all([getItems(), getSettings()])
+  const n = s.sectionNames ?? {}
   return (
     <World
       side="systems"
@@ -13,11 +14,11 @@ export default async function Systems() {
       items={items}
       card={s.systemsCard}
       sections={[
-        {title: 'Case studies', kinds: ['caseStudy'], style: 'large', href: '/case-studies'},
-        {title: 'Product builds & tools', kinds: ['build', 'tool'], href: '/tools'},
-        {title: 'Essays & ideas', kinds: ['essay'], style: 'rows'},
-        {title: 'Watch', kinds: ['video'], style: 'strip', href: '/videos'},
-        {title: 'Workbooks & resources', kinds: ['workbook', 'resource', 'template'], style: 'strip'},
+        {title: n.systemsCaseStudies ?? 'Case studies', kinds: ['caseStudy'], style: 'large', href: '/case-studies'},
+        {title: n.systemsBuilds ?? 'Product builds & tools', kinds: ['build', 'tool'], href: '/tools'},
+        {title: n.systemsEssays ?? 'Essays & ideas', kinds: ['essay'], style: 'rows'},
+        {title: n.systemsWatch ?? 'Watch', kinds: ['video'], style: 'strip', href: '/videos'},
+        {title: n.systemsResources ?? 'Workbooks & resources', kinds: ['workbook', 'resource', 'template'], style: 'strip'},
       ]}
     />
   )

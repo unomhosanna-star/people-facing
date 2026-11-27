@@ -3423,6 +3423,48 @@
   ],
   "linkedin": "https://www.linkedin.com/in/hosannaunom",
   "email": "unomhosanna@gmail.com",
+  "libraryPage": {
+   "eyebrow": "Explore",
+   "title": "The Library",
+   "line": "Resources, tools and ideas across service and everyday hospitality."
+  },
+  "caseStudiesPage": {
+   "eyebrow": "Service delivery systems",
+   "title": "Case studies",
+   "line": "Real problems, how they were solved, and the playbooks that came out of them."
+  },
+  "toolsPage": {
+   "eyebrow": "Use",
+   "title": "Tools & apps",
+   "line": "Practical tools to diagnose, design, plan and deliver better experiences."
+  },
+  "templatesPage": {
+   "eyebrow": "Customize",
+   "title": "Templates",
+   "line": "Invitations, programs, cards and printables to copy and make your own."
+  },
+  "videosPage": {
+   "eyebrow": "Watch",
+   "title": "Videos",
+   "line": "Short lessons, field notes and systems perspectives."
+  },
+  "savedPage": {
+   "eyebrow": "Yours",
+   "title": "Saved",
+   "line": "Everything you’ve bookmarked, kept in this browser."
+  },
+  "sectionNames": {
+   "systemsCaseStudies": "Case studies",
+   "systemsBuilds": "Product builds & tools",
+   "systemsEssays": "Essays & ideas",
+   "systemsWatch": "Watch",
+   "systemsResources": "Workbooks & resources",
+   "careApps": "Apps & templates",
+   "careGatherings": "Gatherings, recipes & kits",
+   "careWatch": "Watch & read",
+   "recentlyAdded": "Recently added"
+  },
+  "unfinishedMessage": "This is being built carefully, one piece at a time. Save it and it’ll be waiting for you here when it’s ready.",
   "seoDescription": "A hospitality suite exploring better service delivery systems at both the macro and micro scale."
  }
 }
