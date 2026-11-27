@@ -1,0 +1,3428 @@
+{
+ "items": [
+  {
+   "_id": "item-parking-operations",
+   "_type": "item",
+   "kind": "caseStudy",
+   "title": "Parking Operations",
+   "slug": {
+    "_type": "slug",
+    "current": "parking-operations"
+   },
+   "side": "systems",
+   "summary": "Building a parking program from the ground up for a 200-unit community. Today, about 97% of resident vehicles are on record and guest requests run on their own.",
+   "status": "live",
+   "publishedAt": "2026-10-10T12:00:00Z",
+   "featured": true,
+   "order": 1,
+   "tags": [
+    "Process design",
+    "Automation",
+    "Vendor operations"
+   ],
+   "body": [
+    {
+     "_type": "block",
+     "_key": "k0",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k1",
+       "text": "The problem",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k2",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k3",
+       "text": "A 200-unit apartment community had no clearly defined parking system. There were no guest parking rules and no reliable vehicle registry, so there was no way to know which cars were authorized to be on site. Unpaid vehicles went unnoticed, rules were applied inconsistently, and complaints from residents and visitors kept coming in.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k4",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k5",
+       "text": "What looked like a day-to-day nuisance was really an operational gap, and it was costing the property revenue and resident trust. I took ownership of building a parking program from the ground up.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k6",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k7",
+       "text": "The solution",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k8",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k9",
+       "text": "Consolidating records",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "ka",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kb",
+       "text": "With no registry to work from, I combed through leasing records for all 200+ units and consolidated resident names, vehicle details and parking tiers into one registry. Each confirmed vehicle was linked to its parking tier and monthly charge. Seeing everything in one place exposed mismatches between who was parking and who was paying.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kc",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kd",
+       "text": "Building a strategy",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "ke",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kf",
+       "text": "I evaluated the available parking inventory to decide how to split it between residents and guests. That confirmed we could accommodate visitor parking on site, and we designated dedicated visitor spaces. From there, I designed and procured numbered hang tags for residents and guests, so staff could see at a glance that a car was registered and its charges were accounted for.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "toggle",
+     "_key": "kg",
+     "title": "What I'd do differently…",
+     "body": [
+      {
+       "_type": "block",
+       "_key": "kh",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "ki",
+         "text": "Have the hang tags numbered during production. It would have cost nothing extra and made it easy to track distribution and tie each tag to a vehicle owner. Instead, I spent weeks labeling them by hand.",
+         "marks": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kj",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kk",
+       "text": "Designing the system",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kl",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "km",
+       "text": "I built a new policy and approval logic from the community's existing rules on overnight guests and on-site parking, weighed against how much management could realistically enforce. Guest parking runs on reservations to protect the limited inventory, with a maximum number of nights per request, a time-based cutoff for overnight requests, and overflow accommodation when visitor spaces are full.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kn",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "ko",
+       "text": "Residents submit a request at any time of day. It's checked against the rules and they get an approval or denial right away, with a printable pass, even when the office is closed.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "image",
+     "_key": "kp",
+     "_seedSrc": "/seed/guest-requests.png",
+     "alt": "How a guest request works, start to finish.",
+     "caption": "How a guest request works, start to finish."
+    },
+    {
+     "_type": "toggle",
+     "_key": "kq",
+     "title": "A side note…",
+     "body": [
+      {
+       "_type": "block",
+       "_key": "kr",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "ks",
+         "text": "The system was built entirely in Microsoft 365, using mail merge and Power Automate.",
+         "marks": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kt",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "ku",
+       "text": "Implementation",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kv",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kw",
+       "text": "I rolled out communications by email in three phases, so residents had time to adjust without being overwhelmed: announcing the change, introducing the policy, then a step-by-step guide to what was expected of them. Each phase came with reminders. Tags were handed out through the office and, on request, the package lockers, and parking guidance went into move-in materials so new residents knew the rules from day one.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kx",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "ky",
+       "text": "Starting in February, we reached about 95% adoption by the June 1 launch.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "image",
+     "_key": "kz",
+     "_seedSrc": "/seed/rollout.png",
+     "alt": "The rollout, from first announcement to enforcement.",
+     "caption": "The rollout, from first announcement to enforcement."
+    },
+    {
+     "_type": "block",
+     "_key": "k10",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k11",
+       "text": "Enforcement",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k12",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k13",
+       "text": "Once adoption cleared our target, measured by tags issued against vehicles recorded, we marked the visitor spaces with signage, then line striping, which I folded into already budgeted work at no added cost. Towing enforcement started in mid-August, once residents had a fair chance to register.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k14",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k15",
+       "text": "I revised the agreement with our towing vendor to enforce the new system. When they struggled to apply it in real time, I paused enforcement and sourced a new vendor better suited to the program.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "toggle",
+     "_key": "k16",
+     "title": "What I learned",
+     "body": [
+      {
+       "_type": "block",
+       "_key": "k17",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k18",
+         "text": "Bring vendors in early. New operations can't always be supported by the partners already in place, and when a vendor can't adapt, it costs the business money. Aligning on rules, timing and verification before launch would have saved us the switch.",
+         "marks": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k19",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k1a",
+       "text": "Outcomes",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k1b",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k1c",
+       "text": "About 5% more in parking charges per occupied unit",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k1d",
+       "text": ", even with fewer units occupied, once every vehicle was matched to its charge.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "k1e",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k1f",
+       "text": "130 guest requests",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k1g",
+       "text": " handled automatically in the first 120 days, without staff reviewing each one, including after hours.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "k1h",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k1i",
+       "text": "About 95% adoption",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k1j",
+       "text": " by launch. Every move-in since August has been tagged, so about 97% of resident vehicles are now on record.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "k1k",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k1l",
+       "text": "Up to 25 guest vehicles",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k1m",
+       "text": " accommodated at once when space allows, through overflow into eligible outdoor parking.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "k1n",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k1o",
+       "text": "Designated guest parking, a clearer policy, and consistent parking guidance across resident communications, move-in materials, signage and enforcement.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "k1p",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k1q",
+       "text": "Management and monitoring",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k1r",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k1s",
+       "text": "Before handing the project off, I also managed its shortfalls:",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k1t",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k1u",
+       "text": "Vendor recovery.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k1v",
+       "text": " Handled service recovery from the first towing vendor's mistakes and reconciled the revenue lost.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "k1w",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k1x",
+       "text": "Input errors.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k1y",
+       "text": " Gave management the ability to submit requests on residents' behalf when entry mistakes broke the automation.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "k1z",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k20",
+       "text": "Tag tracking.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k21",
+       "text": " Lost tags and inconsistent distribution left some gaps in the registry.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "k22",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k23",
+       "text": "Compliance.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k24",
+       "text": " Added maps to resident documents, created a central policy summary, and built a resident handbook and newsletter.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "k25",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k26",
+       "text": "The parking playbook",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k27",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k28",
+       "text": "The next phase is less about adding policy and more about simplifying enforcement and reducing friction. Here's how I'd set up a parking program from the start, so any property team can run it.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k29",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k2a",
+       "text": "Build the record first",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k2b",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k2c",
+       "text": "Reconcile parking records against the vehicles actually on site, and organize each one as unit, vehicle, license plate, tag and parking status. Link every confirmed vehicle to its parking option and charge. Number the tags during production, so each one can be tied to its owner from day one.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k2d",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k2e",
+       "text": "Size the inventory before writing the rules",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k2f",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k2g",
+       "text": "Decide how much parking can go to residents and how much to guests before anything is announced. Mark the visitor spaces clearly with signage, then striping, and fold the striping into work that's already budgeted where you can.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k2h",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k2i",
+       "text": "Write rules that can be enforced in the moment",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k2j",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k2k",
+       "text": "Keep guest rules to a few fixed parameters, such as a maximum number of nights, a time-based cutoff and overflow accommodation, and test them against what staff and the towing partner can actually check in real time. The simplest standard to work toward:",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k2l",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k2m",
+       "text": "Registered resident tag:",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k2n",
+       "text": " don't tow.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "k2o",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k2p",
+       "text": "Approved guest:",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k2q",
+       "text": " don't tow.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "k2r",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k2s",
+       "text": "Neither:",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k2t",
+       "text": " tow.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "k2u",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k2v",
+       "text": "Automate guest requests",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k2w",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k2x",
+       "text": "Let residents request guest parking any time, check each request against the rules automatically, and reply right away with an approval and a printable pass. Give staff a way to submit requests on a resident's behalf for the exceptions.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k2y",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k2z",
+       "text": "Roll out in phases, and measure adoption",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k30",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k31",
+       "text": "Announce the change, introduce the policy, then share a step-by-step guide, with reminders at each phase. Track adoption as tags issued against vehicles recorded, add parking guidance to move-in materials, and start enforcement only after residents have had a fair chance to register.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k32",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k33",
+       "text": "Bring the enforcement partner in early",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k34",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k35",
+       "text": "Align with the towing partner on the rules, timing and verification before launch, not after. Share a daily list of approved guest vehicles so they can verify a car before removing it, and define who on the team issues and records tags, so records don't go missing.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k36",
+     "style": "normal",
+     "markDefs": [
+      {
+       "_key": "k38",
+       "_type": "link",
+       "href": "/library/curbwyse"
+      }
+     ],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k37",
+       "text": "Next, I'd move toward one record of every authorized vehicle, resident and guest, where an approved request works as the parking authorization itself, without a physical tag. I've since explored that idea further in ",
+       "marks": []
+      },
+      {
+       "_type": "span",
+       "_key": "k39",
+       "text": "Curbwyse",
+       "marks": [
+        "k38"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k3a",
+       "text": ", a guest parking demo with fictional data.",
+       "marks": []
+      }
+     ]
+    }
+   ],
+   "access": "free",
+   "facts": {
+    "role": "Sole lead, from records to rollout",
+    "when": "February to June 2026, ongoing",
+    "setting": "Residential lease-up",
+    "scope": "200+ units · resident and guest parking"
+   },
+   "highlights": [
+    {
+     "_key": "k3b",
+     "value": "~97%",
+     "label": "of resident vehicles tagged and on record"
+    },
+    {
+     "_key": "k3c",
+     "value": "130",
+     "label": "guest requests handled automatically in 120 days"
+    },
+    {
+     "_key": "k3d",
+     "value": "~5%",
+     "label": "more in parking charges per occupied unit"
+    },
+    {
+     "_key": "k3e",
+     "value": "25",
+     "label": "guest vehicles accommodated at once when space allows"
+    }
+   ],
+   "downloads": [
+    {
+     "_key": "k3f",
+     "_type": "download",
+     "label": "Download the playbook",
+     "url": "/files/parking-playbook.pdf",
+     "note": "PDF"
+    }
+   ]
+  },
+  {
+   "_id": "item-the-mailing-list",
+   "_type": "item",
+   "kind": "caseStudy",
+   "title": "The Mailing List",
+   "slug": {
+    "_type": "slug",
+    "current": "the-mailing-list"
+   },
+   "side": "systems",
+   "summary": "How I turned a 20-person lunch into a community of 300 returning members, young diaspora Africans in Boston, and the playbook behind it.",
+   "status": "live",
+   "publishedAt": "2026-10-09T12:00:00Z",
+   "featured": true,
+   "order": 2,
+   "tags": [
+    "Community building",
+    "Conversion & retention",
+    "Event operations"
+   ],
+   "body": [
+    {
+     "_type": "block",
+     "_key": "k3g",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k3h",
+       "text": "Where it started",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k3i",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k3j",
+       "text": "In late 2019 or early 2020, a close friend and I were having a conversation that went, as many of ours did, something like this:",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k3k",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k3l",
+       "text": "\"Do you know this person?\"",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k3m",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k3n",
+       "text": "\"No.\"",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k3o",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k3p",
+       "text": "\"What about this person?\"",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k3q",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k3r",
+       "text": "\"No.\"",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k3s",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k3t",
+       "text": "We each knew a lot of interesting, social people, and none of them knew each other. That's when I saw the gap. There were young diaspora Africans all over Greater Boston who looked like us, liked the same things and wanted the same things: good food, good music, somewhere to go and people to meet. What they didn't have was one place to find each other.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k3u",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k3v",
+       "text": "So I came up with The Mailing List: literally a list you could join to find out who was gathering and where. I named it, shaped the concept and wrote a short code of conduct that still governs the community today. My friend, TML's original co-founder, found our first venue and helped build the guest list. Twenty people came to a two-hour lunch in Boston. We made the introductions, made sure numbers got exchanged, and watched strangers find mutual friends. By the end, someone had bought shots for half the table. That's how we knew we were cooking with fire.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k3w",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k3x",
+       "text": "Shortly after, she moved away for medical school, I went back to grad school, and TML went quiet. For almost three years, I thought it was over.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k3y",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k3z",
+       "text": "The relaunch",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k40",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k41",
+       "text": "In late 2022, a friend and I were planning a girls' night for five or six of us: drinks, and bole (roasted plantain) on the side. We invited a few friends, they invited a few of theirs, and before long, more than 60 people were in our two-bedroom apartment in Somerville. The demand had never gone away.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k42",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k43",
+       "text": "Afterwards, I said, \"Let's reopen The Mailing List.\" We brought on a third friend and relaunched.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k44",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k45",
+       "text": "Who it was for",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k46",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k47",
+       "text": "TML wasn't for everyone, and that was the point. It was for young diaspora Africans in Greater Boston who loved good food, good music, going out and meeting new people, and who wanted spaces that felt familiar without feeling like another party promotion.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k48",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k49",
+       "text": "Our whole thing was vibes, and we delivered on vibes. But vibes were the outcome of getting the details right for a very specific group of people.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k4a",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k4b",
+       "text": "How I built it",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k4c",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k4d",
+       "text": "Looking back, TML ran on what I now call the loyalty loop: convert people into members, give them a reason to keep coming back, and turn them into the people who bring in the next guest.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "image",
+     "_key": "k4e",
+     "_seedSrc": "/seed/growth-loop.png",
+     "alt": "The loyalty loop that grew TML, one person at a time.",
+     "caption": "The loyalty loop that grew TML, one person at a time."
+    },
+    {
+     "_type": "block",
+     "_key": "k4f",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k4g",
+       "text": "Convert: getting people in",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k4h",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k4i",
+       "text": "Make the first yes easy",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k4j",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k4k",
+       "text": "I went where our people already were: parties, restaurants, clubs, community events. I went to enjoy myself, and when I met someone who was enjoying themselves too, I told them about TML. The ask was never \"buy a ticket.\" It was \"follow us.\" Both loving this event? Follow TML. Both hating it? Follow TML. And every time: tell your friends.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k4l",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k4m",
+       "text": "Treat a follow as the beginning",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k4n",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k4o",
+       "text": "I noted where I'd met each person and followed up with a personal message: \"It was great meeting you at…\" When we announced events, we didn't just post them. We personally invited the people we wanted in the room, and if they couldn't make it, we told them we hoped to see them at the next one. People came because they felt wanted, not just informed.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k4p",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k4q",
+       "text": "Retain: making them want to come back",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k4r",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k4s",
+       "text": "Design every event around connection",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k4t",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k4u",
+       "text": "Every event was themed around things our community had told us they cared about, and a lot of it ran on nostalgia:",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "swipe",
+     "_key": "k4z",
+     "cards": [
+      {
+       "_key": "k4v",
+       "title": "Inter-house sports",
+       "text": "Our annual flagship: a team field day based on the school sports days so many of us grew up with."
+      },
+      {
+       "_key": "k4w",
+       "title": "Old-school breakfast",
+       "text": "Built around the African breakfast foods we all missed."
+      },
+      {
+       "_key": "k4x",
+       "title": "Dance parties",
+       "text": "No agenda, no speeches. The only goal was to come and vibe."
+      },
+      {
+       "_key": "k4y",
+       "title": "Friendsgiving potlucks",
+       "text": "Everyone brought the food that meant the holidays to them."
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k50",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k51",
+       "text": "There was always food, because people are happier when they're fed, and always really good music. We hosted mostly in people's homes so it felt intimate, and paid what you could through a give-as-you-see-fit model, so it never felt like a promotions company.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k52",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k53",
+       "text": "Host and listen at the same time",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k54",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k55",
+       "text": "During every event, we circulated and spoke to everyone. It made people feel welcome and gave them an easy way in. It was also how we collected data: How did you hear about us? Have you been before? Who should we invite next time? We had that system long before we had the tools. After each event, everyone got a thank-you and a heads-up to watch for the next one.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k56",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k57",
+       "text": "Find out why people don't come back",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k58",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k59",
+       "text": "If someone came once and didn't return, we wanted to know why. Too far? Too late? Wrong theme? Too crowded, or not crowded enough? Nobody they knew going? Then we designed around it. If 20 people skipped an event because it was too far, the next time we were close to them, they heard from us directly: \"We're in your area this time. Bring a friend.\"",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k5a",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k5b",
+       "text": "Give people something to take home",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k5c",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k5d",
+       "text": "Every gathering came with something to take away: a to-go plate, a keychain, a wristband, a bandana, a sticker. They didn't need to be expensive. They needed to be memorable, so that finding one in a bag or a pocket weeks later brought TML right back to mind.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k5e",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k5f",
+       "text": "Keep the value going between events",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k5g",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k5h",
+       "text": "TML didn't disappear between gatherings. Our group chat shared other events people might like, we did birthday shout-outs, and we found discounted tickets to outside events, so the community stayed useful even when we weren't hosting.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k5i",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k5j",
+       "text": "Protect the vibes",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k5k",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k5l",
+       "text": "Our code of conduct came down to one rule: protect the vibes. No bigotry, no harassment, nothing that makes anyone feel unsafe, and drink responsibly. Break it, and you're off the list. Everyone saw it before they joined, so they were buying into it from day one, and we rarely had to step in.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k5m",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k5n",
+       "text": "Advocate: turning members into hosts",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k5o",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k5p",
+       "text": "Bring a friend, make a friend",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k5q",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k5r",
+       "text": "That was our mantra for most of TML's run. Bringing someone familiar made it easier to show up, and the expectation of meeting someone new gave people a reason to come back, even if a particular event wasn't their favorite. As we grew, we rewarded it with group discounts and, later, referral perks through our ticketing platform.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k5s",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k5t",
+       "text": "Let the community carry it",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k5u",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k5v",
+       "text": "TML ran on community. Friends cooked, decorated, DJed and opened their homes, and members volunteered wherever we needed them. People helped carry it because it felt partly theirs.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k5w",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k5x",
+       "text": "Outcomes",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k5y",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k5z",
+       "text": "20 to 300 returning members",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k60",
+       "text": " in 24 months, from the first lunch to an active membership base.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "k61",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k62",
+       "text": "About 80% repeat attendance",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k63",
+       "text": ", with most growth coming from members bringing friends.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "k64",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k65",
+       "text": "About 250 members",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k66",
+       "text": " in the group chat.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "k67",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k68",
+       "text": "10 to 15 events",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k69",
+       "text": " between the relaunch and early 2025, about one every four to six weeks, the largest with more than 100 guests.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "k6a",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k6b",
+       "text": "No paid advertising.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k6c",
+       "text": " Growth came from outreach, personal invitations, referrals and community.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "k6d",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k6e",
+       "text": "What I learned",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "swipe",
+     "_key": "k6l",
+     "cards": [
+      {
+       "_key": "k6f",
+       "title": "Know exactly who you're serving",
+       "text": "Being specific is what made people feel recognized."
+      },
+      {
+       "_key": "k6g",
+       "title": "Make the first yes easy",
+       "text": "A follow was easier than a ticket, and it opened the door to everything else."
+      },
+      {
+       "_key": "k6h",
+       "title": "People remember being remembered",
+       "text": "Personal follow-up turned followers into guests."
+      },
+      {
+       "_key": "k6i",
+       "title": "Retention starts with listening",
+       "text": "The people who didn't come back taught me as much as the ones who did."
+      },
+      {
+       "_key": "k6j",
+       "title": "Write the culture down",
+       "text": "A clear code of conduct protected the experience as we grew."
+      },
+      {
+       "_key": "k6k",
+       "title": "The system comes before the software",
+       "text": "Tools helped us scale what we were already doing by hand."
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k6m",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k6n",
+       "text": "Stepping away",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k6o",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k6p",
+       "text": "I stepped away from The Mailing List at the start of 2025. The brand has kept growing, and its direction now belongs to the people carrying it forward.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k6q",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k6r",
+       "text": "What I can speak to is the foundation: the idea, the name, the first gathering, the relaunch, the growth and retention systems, the events and the culture. I'm proud that it became bigger than a single lunch, and eventually bigger than me.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k6s",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k6t",
+       "text": "TML taught me that conversion and retention aren't abstract business functions. They come from understanding who people are, making it easy for them to come in, giving them an experience worth repeating, remembering them afterwards and giving them a reason to return. That's the work I keep doing, whether the community is built around an event, a service, a property or a brand.",
+       "marks": []
+      }
+     ]
+    }
+   ],
+   "access": "free",
+   "facts": {
+    "role": "Founder",
+    "when": "2019 to 2020, then 2023 to 2025",
+    "setting": "Greater Boston",
+    "scope": "10 to 15 events, mostly in members’ homes"
+   },
+   "highlights": [
+    {
+     "_key": "k6u",
+     "value": "300",
+     "label": "returning members in 24 months, from a 20-person first lunch"
+    },
+    {
+     "_key": "k6v",
+     "value": "~80%",
+     "label": "repeat attendance"
+    },
+    {
+     "_key": "k6w",
+     "value": "250",
+     "label": "members in the group chat"
+    },
+    {
+     "_key": "k6x",
+     "value": "$0",
+     "label": "spent on paid advertising"
+    }
+   ],
+   "downloads": [
+    {
+     "_key": "k6y",
+     "_type": "download",
+     "label": "Download the playbook",
+     "url": "/files/tml-playbook.pdf",
+     "note": "PDF"
+    }
+   ]
+  },
+  {
+   "_id": "item-renewal-strategy",
+   "_type": "item",
+   "kind": "caseStudy",
+   "title": "Renewal Strategy",
+   "slug": {
+    "_type": "slug",
+    "current": "renewal-strategy"
+   },
+   "side": "systems",
+   "summary": "A time-bound renewal offer that took a cohort from a low-teens renewal rate to 62%, and a playbook any property team can use to run it again.",
+   "status": "live",
+   "publishedAt": "2026-10-08T12:00:00Z",
+   "featured": true,
+   "order": 3,
+   "tags": [
+    "Retention",
+    "Pricing strategy",
+    "Playbook"
+   ],
+   "body": [
+    {
+     "_type": "block",
+     "_key": "k6z",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k70",
+       "text": "The problem",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k71",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k72",
+       "text": "A month's renewal rate had fallen into the low teens, and the next round of renewal invitations had gone out late, close to the 60-day window for residents to give notice. Lease-ups offer months free, rent credits and cash concessions to get people through the door, but renewals rarely get the same attention. If we're willing to spend thousands acquiring new residents, the same analytical rigor and commercial discipline should go toward keeping them.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k73",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k74",
+       "text": "The approach",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k75",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k76",
+       "text": "Sizing the offer",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k77",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k78",
+       "text": "For the next cohort of 21 leases, we settled on a concession of $200+. The amount came out of a team discussion, but it held up against the math: even if every resident accepted, the offer would cost about a month and a half of rent on a single apartment, less than one move-out once the vacant weeks, the unit turn and re-leasing are added up.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k79",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k7a",
+       "text": "Turning the deadline into an upside",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k7b",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k7c",
+       "text": "Because the invitations were late, residents were already close to their notice window. Instead of letting that feel like pressure, we reframed it: rather than 60 days to give notice, it was 10 days to claim the offer.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k7d",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k7e",
+       "text": "Personal follow-up",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k7f",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k7g",
+       "text": "I sent every resident a personalized email, followed up by phone, and answered their questions, including requests for rent reductions. I managed each conversation until it closed.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "toggle",
+     "_key": "k7h",
+     "title": "Why this cohort mattered",
+     "body": [
+      {
+       "_type": "block",
+       "_key": "k7i",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k7j",
+         "text": "The following month's invitations were going out at the same time, so this was also a test: if it worked, it would tell us whether to roll the offer out again.",
+         "marks": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k7k",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k7l",
+       "text": "Outcomes",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k7m",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k7n",
+       "text": "8 of 21",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k7o",
+       "text": " accepted by the deadline, and ",
+       "marks": []
+      },
+      {
+       "_type": "span",
+       "_key": "k7p",
+       "text": "5 more",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k7q",
+       "text": " renewed the following week.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "k7r",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k7s",
+       "text": "62% final renewal rate",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k7t",
+       "text": ", up from the low teens the month before.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "k7u",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k7v",
+       "text": "Under $2,500",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k7w",
+       "text": " in direct incentive cost, about one month's rent on a single apartment.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "image",
+     "_key": "k7x",
+     "_seedSrc": "/seed/cohort.png",
+     "alt": "The 21-lease cohort, and the question the numbers can't answer on their own.",
+     "caption": "The 21-lease cohort, and the question the numbers can't answer on their own."
+    },
+    {
+     "_type": "block",
+     "_key": "k7y",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k7z",
+       "text": "What I learned",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k80",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k81",
+       "text": "On paper, that's compelling. But what exactly did the incentive accomplish?",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k82",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k83",
+       "text": "Without measuring intent beforehand, I can't tell whether it changed 13 decisions, sped up five residents already leaning yes, or simply rewarded eight people who planned to stay anyway. That doesn't make the campaign ineffective. It means the next one should be built to answer that question.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k84",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k85",
+       "text": "The offer wasn't repeated in later cycles, so I turned what I learned into a playbook any property team can run.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k86",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k87",
+       "text": "The renewal playbook",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k88",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k89",
+       "text": "Start early, with intent",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k8a",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k8b",
+       "text": "Send renewal invitations well ahead of the notice window, so residents decide with time to spare, not under a deadline they didn't choose. A few weeks to months before that, use resident-experience reviews designed to capture what's shaping intent: price, location, perceived value for money, service satisfaction, and the quality and speed of service recovery. An incentive likely won't make up for operational problems within your control, so close the gaps there's still time to fix first.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k8c",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k8d",
+       "text": "Put the price in context",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k8e",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k8f",
+       "text": "Compare the proposed increase with in-place rents, asking rents and market comps. It won't calculate demand elasticity, but it puts likely price sensitivity in context and shows how much value an offer needs to create. A one-time concession also protects the rate: the renewal increase can stay at the planned level, around 2%, while the offer does the persuading.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k8g",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k8h",
+       "text": "Size the offer against a move-out",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k8i",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k8j",
+       "text": "Set the ceiling with simple math:",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k8k",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k8l",
+       "text": "Most you can offer per lease = what one move-out costs ÷ leases in the cohort",
+       "marks": [
+        "strong"
+       ]
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k8m",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k8n",
+       "text": "One move-out costs the vacant weeks, the unit turn and re-leasing. If that adds up to about two months' rent, a 21-lease cohort can be offered up to roughly 9% of a month's rent each, and preventing a single move-out still covers the whole offer. In our case, $200+ sat comfortably under that line. Fund it from the concessions budget already set aside for new residents.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k8o",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k8p",
+       "text": "Decide the behavior you're buying",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k8q",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k8r",
+       "text": "Speed:",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k8s",
+       "text": " a deadline can move decisions forward without ballooning costs.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "k8t",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k8u",
+       "text": "Conversion:",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k8v",
+       "text": " a guaranteed benefit may be more appropriate.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "k8w",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k8x",
+       "text": "Affordability:",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k8y",
+       "text": " rent credits can relieve some of the pressure.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "k8z",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k90",
+       "text": "Perceived value:",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "k91",
+       "text": " modest gift cards or service coupons, without touching the rate.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "toggle",
+     "_key": "k92",
+     "title": "Why I'd still make almost every offer time-bound",
+     "body": [
+      {
+       "_type": "block",
+       "_key": "k93",
+       "style": "normal",
+       "markDefs": [],
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k94",
+         "text": "Deadlines quicken decision-making, and an earlier answer gives you more runway for remarketing and turnover planning.",
+         "marks": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k95",
+     "style": "h3",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k96",
+       "text": "Measure whether it worked",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k97",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k98",
+       "text": "Use post-renewal and post-notice surveys to learn whether the offer moved people, confirmed a decision they'd already made, or had no effect at all. Then weigh the cost per incremental renewal against the vacancy and turnover loss it avoided, and compare results over time across cohorts with similar starting points.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k99",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k9a",
+       "text": "Understanding what worked, and why, is what tells you whether an incentive is worth repeating season after season.",
+       "marks": []
+      }
+     ]
+    }
+   ],
+   "access": "free",
+   "facts": {
+    "role": "Designed and ran the campaign",
+    "when": "Spring 2026",
+    "setting": "Residential lease-up",
+    "scope": "One 21-lease renewal cohort"
+   },
+   "highlights": [
+    {
+     "_key": "k9b",
+     "value": "62%",
+     "label": "renewal rate, up from the low teens the month before"
+    },
+    {
+     "_key": "k9c",
+     "value": "13 of 21",
+     "label": "residents renewed, 8 before the deadline"
+    },
+    {
+     "_key": "k9d",
+     "value": "<$2,500",
+     "label": "total cost, about one month’s rent on a single apartment"
+    },
+    {
+     "_key": "k9e",
+     "value": "10 days",
+     "label": "to claim the offer, instead of 60 to give notice"
+    }
+   ],
+   "downloads": [
+    {
+     "_key": "k9f",
+     "_type": "download",
+     "label": "Download the playbook",
+     "url": "/files/renewal-playbook.pdf",
+     "note": "PDF"
+    }
+   ]
+  },
+  {
+   "_id": "item-resident-communications",
+   "_type": "item",
+   "kind": "caseStudy",
+   "title": "Resident Communications",
+   "slug": {
+    "_type": "slug",
+    "current": "resident-communications"
+   },
+   "side": "systems",
+   "summary": "Putting the answer where people already look for it: a resident guide and a monthly newsletter, built through strategy, operations and systems.",
+   "status": "live",
+   "publishedAt": "2026-10-13T12:00:00Z",
+   "featured": false,
+   "order": 4,
+   "tags": [
+    "Information design",
+    "Service operations",
+    "Systems"
+   ],
+   "body": [
+    {
+     "_type": "block",
+     "_key": "k9g",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k9h",
+       "text": "The problem",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k9i",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k9j",
+       "text": "Residents kept asking the same questions: when and how to pay rent, where guests can park, how packages work, what to do before moving in or out. The answers existed, but they were scattered across lease addenda, old emails, notices and whoever happened to be at the desk. Every repeated question was a sign the information was too hard to find, not that residents weren't paying attention.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k9k",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k9l",
+       "text": "I'd been thinking about a resident newsletter long before I started seeing them pop up everywhere. Seeing them spread confirmed the need, but I didn't want another flyer. I wanted something that actually answered questions.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k9m",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k9n",
+       "text": "Strategy",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k9o",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k9p",
+       "text": "Are we solving the right problem?",
+       "marks": [
+        "strong"
+       ]
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k9q",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k9r",
+       "text": "The goal wasn't \"make a newsletter.\" It was to cut down information friction: one predictable place for what residents need now, connected to a fuller resource for what they might need later.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k9s",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k9t",
+       "text": "So I split the content by how often it changes:",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "swipe",
+     "_key": "k9x",
+     "cards": [
+      {
+       "_key": "k9u",
+       "title": "The resident guide",
+       "text": "Everything that stays the same: billing and payments, parking, packages, building access, amenities, quiet hours, pets, trash and recycling, and renewing or ending a lease."
+      },
+      {
+       "_key": "k9v",
+       "title": "The monthly newsletter",
+       "text": "Everything that changes: events, wellness programming, announcements and seasonal reminders."
+      },
+      {
+       "_key": "k9w",
+       "title": "Moving in and moving out",
+       "text": "Organized around the moment someone is in, not around policy categories, because a resident in their first week needs different answers than one giving notice."
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "k9y",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k9z",
+       "text": "The newsletter points back to the guide instead of repeating it, so it stays short and the guide stays the single source of truth.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "ka0",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "ka1",
+       "text": "Operations",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "ka2",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "ka3",
+       "text": "Can this work in practice?",
+       "marks": [
+        "strong"
+       ]
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "ka4",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "ka5",
+       "text": "A newsletter only works if updating it doesn't become someone's monthly scramble. So the operation was built around ownership and cadence:",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "ka6",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "ka7",
+       "text": "Every resident-facing answer lives in one place, with an owner, an update cadence (monthly, or whenever a policy changes) and an approval status.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "ka8",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "ka9",
+       "text": "Management confirms policy and legal language before anything is published. Drafts stay unpublished until they're approved.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "kaa",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kab",
+       "text": "Each service has one official link, so residents are never sent to two different places for the same thing.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "kac",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kad",
+       "text": "Events and announcements have to be planned ahead, so they're in the guide before the next newsletter goes out.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "kae",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kaf",
+       "text": "Systems",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kag",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kah",
+       "text": "Can this work reliably?",
+       "marks": [
+        "strong"
+       ]
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kai",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kaj",
+       "text": "An editable resident guide, built from a content sheet where each row is one answer, with search keywords so residents can find it.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "kak",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kal",
+       "text": "A monthly newsletter in the elevator with a QR code that always points to the guide, so one static piece does the work of a stack of flyers and emails.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "kam",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kan",
+       "text": "A launch checklist with owners and due dates, so the guide went live with confirmed language and working links.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "kao",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kap",
+       "text": "Outcomes",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kaq",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kar",
+       "text": "The resident guide and newsletter both went live. Residents now have one predictable place to look, and staff answer from the same source instead of from memory.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kas",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kat",
+       "text": "What I'd measure next: how often the same questions still reach the office, how many residents scan the QR code, and how quickly new residents complete their move-in steps.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kau",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kav",
+       "text": "What I'd build next",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kaw",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kax",
+       "text": "A month-by-month workbook",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "kay",
+       "text": " for events and announcements that feeds the newsletter, so staff update one sheet, refresh, and reprint, and there's a record of everything over time.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "kaz",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kb0",
+       "text": "Links from the newsletter straight to the right section of the guide",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "kb1",
+       "text": ", updated automatically.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "kb2",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kb3",
+       "text": "A digital notice board",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "kb4",
+       "text": " in place of the paper one: one screen for the standing newsletter and guide, another for announcements that rotate as they come in.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    }
+   ],
+   "access": "free",
+   "facts": {
+    "role": "Designed and built it",
+    "when": "Summer 2026",
+    "setting": "Residential lease-up"
+   }
+  },
+  {
+   "_id": "item-luxury-is-relief-from-vigilance",
+   "_type": "item",
+   "kind": "essay",
+   "title": "Luxury is relief from vigilance",
+   "slug": {
+    "_type": "slug",
+    "current": "luxury-is-relief-from-vigilance"
+   },
+   "side": "systems",
+   "summary": "Why the best service removes the work customers shouldn’t have to do, and how to build that into everyday operations.",
+   "status": "live",
+   "publishedAt": "2026-10-13T13:00:00Z",
+   "featured": false,
+   "order": 5,
+   "tags": [
+    "Service design",
+    "Hospitality",
+    "Operations"
+   ],
+   "body": [
+    {
+     "_type": "block",
+     "_key": "kb5",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kb6",
+       "text": "If you serve me something that requires a spoon, why do I have to ask for a spoon?",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kb7",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kb8",
+       "text": "It sounds small. But it shows how we design service.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kb9",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kba",
+       "text": "When people pay you, they don't want to do your job for you. They don't want to keep an eye on whether the building's been cleaned, chase down their lease, coordinate your departments, or work out whether they've done everything they need to move in.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kbb",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kbc",
+       "text": "That's what I mean when I say luxury is relief from vigilance.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kbd",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kbe",
+       "text": "Every operating system has two users: the team delivering the experience and the customer trying to get through it. A good system makes life easier for both.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kbf",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kbg",
+       "text": "When cleanliness complaints kept coming from the areas residents and prospects saw most, I mapped that \"golden path\" and built a custodial SOP around it. Staff had a clear standard, management had a basis for accountability, and the complaints dropped. Residents no longer had to act as our quality-control team.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kbh",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kbi",
+       "text": "Move-ins worked the same way. Instead of leaving people to piece together payments, insurance, arrival times and paperwork, I standardized the information and added a check-in three to five days before move-in. People knew exactly what was left and what came next. Repeat questions dropped, reviews about how easy it was to move in were consistently glowing, and almost no one walked away before moving in.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kbj",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kbk",
+       "text": "Because everyone worked from the same checklist, any team member could tell whether someone was ready. Ownership usually breaks down when nobody knows the next step or customers get conflicting answers. One source of truth fixes both, and it frees your team to use their judgment where it actually matters.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kbl",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kbm",
+       "text": "We already understand this online. Checkout pages show you where you are. Good menus tell you what's gluten-free before you ask. So why should an in-person experience take more detective work? Put the answers into the self-guided tour. Label the rooms. Add the QR code.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kbn",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kbo",
+       "text": "The goal isn't to take people out of hospitality. It's to systemize the predictable, so people can focus on the personal, the complex and the genuinely unexpected.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kbp",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kbq",
+       "text": "Luxury isn't only what we add to an experience. It's how much unnecessary effort we take away.",
+       "marks": []
+      }
+     ]
+    }
+   ],
+   "access": "free"
+  },
+  {
+   "_id": "item-curbwyse",
+   "_type": "item",
+   "kind": "build",
+   "title": "Curbwyse",
+   "slug": {
+    "_type": "slug",
+    "current": "curbwyse"
+   },
+   "side": "systems",
+   "summary": "A guest parking demo, with fictional data: one record of every authorized vehicle, where an approved request works as the parking authorization itself.",
+   "status": "beta",
+   "publishedAt": "2026-10-12T12:00:00Z",
+   "featured": true,
+   "order": 6,
+   "tags": [
+    "Product build",
+    "Parking",
+    "Automation"
+   ],
+   "embedUrl": "/demos/curbwyse",
+   "cta": {
+    "label": "Open the demo in a new tab",
+    "url": "/demos/curbwyse"
+   },
+   "access": "free",
+   "related": [
+    {
+     "_key": "kbr",
+     "_type": "reference",
+     "_ref": "item-parking-operations"
+    }
+   ],
+   "body": [
+    {
+     "_type": "block",
+     "_key": "kbs",
+     "style": "normal",
+     "markDefs": [
+      {
+       "_key": "kbu",
+       "_type": "link",
+       "href": "/library/parking-operations"
+      }
+     ],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kbt",
+       "text": "This demo grew out of the ",
+       "marks": []
+      },
+      {
+       "_type": "span",
+       "_key": "kbv",
+       "text": "parking program case study",
+       "marks": [
+        "kbu"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "kbw",
+       "text": ". All the data in it is fictional.",
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_id": "item-service-request-diagnostic",
+   "_type": "item",
+   "kind": "tool",
+   "title": "Service Request Diagnostic",
+   "slug": {
+    "_type": "slug",
+    "current": "service-request-diagnostic"
+   },
+   "side": "systems",
+   "summary": "Assess, organize and improve how service requests move from intake to resolution.",
+   "status": "inDevelopment",
+   "publishedAt": "2026-11-20T12:00:00Z",
+   "featured": false,
+   "order": 10,
+   "tags": [],
+   "access": "free",
+   "cover": {
+    "_type": "image",
+    "_seedSrc": "/seed/anthurium.jpg",
+    "alt": ""
+   }
+  },
+  {
+   "_id": "item-recipe-builder",
+   "_type": "item",
+   "kind": "tool",
+   "title": "Hosting Recipe Builder",
+   "slug": {
+    "_type": "slug",
+    "current": "recipe-builder"
+   },
+   "side": "care",
+   "summary": "Tell it what food you have and who’s coming, and get recipes and ideas for hosting them.",
+   "status": "inDevelopment",
+   "publishedAt": "2026-11-21T12:00:00Z",
+   "featured": false,
+   "order": 11,
+   "tags": [],
+   "access": "free",
+   "cover": {
+    "_type": "image",
+    "_seedSrc": "/seed/lemons.jpg",
+    "alt": ""
+   }
+  },
+  {
+   "_id": "item-invitation-designs",
+   "_type": "item",
+   "kind": "template",
+   "title": "Invitation Designs",
+   "slug": {
+    "_type": "slug",
+    "current": "invitation-designs"
+   },
+   "side": "care",
+   "summary": "Invitations and small programs for gatherings, ready to copy and make your own.",
+   "status": "comingSoon",
+   "publishedAt": "2026-11-22T12:00:00Z",
+   "featured": false,
+   "order": 12,
+   "tags": [],
+   "access": "free",
+   "cover": {
+    "_type": "image",
+    "_seedSrc": "/seed/calla.jpg",
+    "alt": ""
+   }
+  },
+  {
+   "_id": "item-conversation-cards",
+   "_type": "item",
+   "kind": "resource",
+   "title": "Conversation Cards",
+   "slug": {
+    "_type": "slug",
+    "current": "conversation-cards"
+   },
+   "side": "care",
+   "summary": "Conversation starters for small gatherings, to print or keep on the table.",
+   "status": "comingSoon",
+   "publishedAt": "2026-11-23T12:00:00Z",
+   "featured": false,
+   "order": 13,
+   "tags": [],
+   "access": "free"
+  },
+  {
+   "_id": "item-gathering-ideas",
+   "_type": "item",
+   "kind": "gathering",
+   "title": "Gathering Ideas",
+   "slug": {
+    "_type": "slug",
+    "current": "gathering-ideas"
+   },
+   "side": "care",
+   "summary": "Ideas for gatherings, from a quiet supper to a full house.",
+   "status": "comingSoon",
+   "publishedAt": "2026-11-24T12:00:00Z",
+   "featured": false,
+   "order": 14,
+   "tags": [],
+   "access": "free",
+   "cover": {
+    "_type": "image",
+    "_seedSrc": "/seed/orchids.jpg",
+    "alt": ""
+   }
+  },
+  {
+   "_id": "item-hospitality-kits",
+   "_type": "item",
+   "kind": "product",
+   "title": "Hospitality Kits",
+   "slug": {
+    "_type": "slug",
+    "current": "hospitality-kits"
+   },
+   "side": "care",
+   "summary": "Small, considered kits for guests: the things people need and rarely think to ask for.",
+   "status": "comingSoon",
+   "publishedAt": "2026-11-25T12:00:00Z",
+   "featured": false,
+   "order": 15,
+   "tags": [],
+   "access": "free"
+  }
+ ],
+ "settings": {
+  "_id": "settings",
+  "_type": "settings",
+  "eyebrow": "A hospitality suite",
+  "headline": "Better service for better outcomes.",
+  "subline": "Exploring service delivery systems at both the macro and micro scale.",
+  "heroImage": {
+   "_type": "image",
+   "_seedSrc": "/seed/calla.jpg"
+  },
+  "systemsCard": {
+   "eyebrow": "Service delivery systems",
+   "headline": "Hospitality is people-facing.",
+   "line": "The systems behind it should be too.",
+   "image": {
+    "_type": "image",
+    "_seedSrc": "/seed/stair.jpg"
+   }
+  },
+  "careCard": {
+   "eyebrow": "Care, gatherings & everyday hospitality",
+   "headline": "Tools and ideas for showing people they were considered.",
+   "line": "We’re all here to make each other’s lives better.",
+   "image": {
+    "_type": "image",
+    "_seedSrc": "/seed/lemons.jpg"
+   }
+  },
+  "about": [
+   {
+    "_type": "block",
+    "_key": "kbx",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "kby",
+      "text": "People Facing is a hospitality suite exploring better service delivery systems, at the scale of an organization and at the scale of a dinner table.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "kbz",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "kc0",
+      "text": "It’s built and written by Hosanna Unom, an operations professional with 7+ years across luxury residential, hospitality, consulting and events. She uses hospitality as a tool for business growth: finding the friction in customer touchpoints, figuring out what’s causing it, and building the processes and tools that fix it.",
+      "marks": []
+     }
+    ]
+   }
+  ],
+  "linkedin": "https://www.linkedin.com/in/hosannaunom",
+  "email": "unomhosanna@gmail.com",
+  "seoDescription": "A hospitality suite exploring better service delivery systems at both the macro and micro scale."
+ }
+}
