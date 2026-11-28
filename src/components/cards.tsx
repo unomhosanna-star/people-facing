@@ -13,10 +13,6 @@ export function StatusPill({status, className = ''}: {status?: string; className
   )
 }
 
-function KindPill({item}: {item: ItemSummary}) {
-  return <span className="pill bg-paper/90 text-ink backdrop-blur">{kindLabel(item.kind)}</span>
-}
-
 const href = (i: ItemSummary) => `/library/${i.slug}`
 
 /** One card system, with variants by content type. */
@@ -48,11 +44,12 @@ export function ItemCard({item, size = 'md', priority = false}: {item: ItemSumma
   } else if (item.kind === 'tool' || item.kind === 'build') {
     visual = (
       <div className="relative flex h-full items-center justify-center overflow-hidden bg-sand">
-        <div className="grid w-[62%] grid-cols-3 gap-2 opacity-90">
-          {Array.from({length: 6}).map((_, i) => (
-            <span key={i} className={`h-7 rounded-md border ${i === 1 ? 'border-cobalt bg-cobalt' : 'border-stone bg-paper'}`} />
-          ))}
-        </div>
+        <span className="flex items-center gap-3 font-serif text-xl text-ink">
+          <span className="grid h-11 w-11 place-items-center rounded-full bg-cobalt text-white transition group-hover:scale-105">
+            <Icon.arrow size={18} />
+          </span>
+          {item.status === 'beta' || item.status === 'live' ? 'Try it' : 'In the works'}
+        </span>
       </div>
     )
   } else {
@@ -69,23 +66,20 @@ export function ItemCard({item, size = 'md', priority = false}: {item: ItemSumma
     <Link href={href(item)} className="card card-hover group relative flex h-full flex-col overflow-hidden">
       <div className={`relative overflow-hidden ${tall ? 'aspect-[16/9]' : 'aspect-[16/11]'}`}>
         {visual}
-        <div className="absolute left-3 top-3 flex gap-1.5">
-          <KindPill item={item} />
-          <StatusPill status={item.status} />
-        </div>
-        <SaveButton id={item._id} title={item.title} className="absolute right-3 top-3" />
+        <SaveButton id={item._id} title={item.title} className="absolute right-3 top-3 opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 aria-pressed:opacity-100 [@media(hover:none)]:opacity-100" />
       </div>
       <div className="flex flex-1 items-end gap-3 p-4">
         <div className="min-w-0 flex-1">
-          <h3 className={`font-serif leading-[1.12] ${tall ? 'text-2xl' : 'text-[1.22rem]'}`}>{item.title}</h3>
+          <p className="mb-1.5 text-[0.7rem] uppercase tracking-[0.16em] text-ink-soft">
+            {kindLabel(item.kind)}
+            {item.status && item.status !== 'live' && <span className="text-cobalt"> · {statusLabel(item.status)}</span>}
+          </p>
+          <h3 className={`font-serif leading-[1.12] transition group-hover:text-oxblood ${tall ? 'text-2xl' : 'text-[1.22rem]'}`}>{item.title}</h3>
           {size !== 'sm' && item.summary && !visualIsSummary && (
-            <p className="mt-1.5 line-clamp-2 text-[0.88rem] leading-snug text-ink-soft">{item.summary}</p>
+            <p className="mt-1.5 line-clamp-2 text-[0.88rem] leading-snug text-ink-soft max-sm:line-clamp-1">{item.summary}</p>
           )}
           {item.access === 'paid' && item.price && <p className="mt-2 text-sm font-medium text-oxblood">{item.price}</p>}
         </div>
-        <span className="arrow-circle text-ink-soft group-hover:border-cobalt group-hover:bg-cobalt group-hover:text-white">
-          <Icon.arrow size={15} />
-        </span>
       </div>
     </Link>
   )

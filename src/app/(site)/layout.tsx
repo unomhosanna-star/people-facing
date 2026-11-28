@@ -9,7 +9,7 @@ export default async function SiteLayout({children, modal}: {children: React.Rea
     .sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)))
     .map((i) => ({id: i._id, slug: i.slug, title: i.title, kind: i.kind, side: i.side, summary: i.summary, tags: i.tags, status: i.status}))
   return (
-    <Shell modal={modal} index={index} announcement={settings.announcement} labels={settings.navLabels}>
+    <Shell modal={modal} index={index} announcement={settings.announcement} labels={settings.navLabels} links={{linkedin: settings.linkedin, youtube: settings.youtube}}>
       {children}
     </Shell>
   )

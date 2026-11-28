@@ -59,7 +59,7 @@ export default async function Home() {
   const recent = [...items]
     .filter((i) => i.status === 'live' || i.status === 'beta')
     .sort((a, b) => Number(b.featured ?? 0) - Number(a.featured ?? 0) || (a.order ?? 999) - (b.order ?? 999))
-    .slice(0, 4)
+    .slice(0, 3)
   const hero = imageUrl(s.heroImage, 1400)
 
   return (
@@ -95,7 +95,7 @@ export default async function Home() {
       {recent.length > 0 && (
         <section className="mt-14">
           <SectionHead title={s.sectionNames?.recentlyAdded ?? 'Recently added'} href="/library" linkLabel="View all in Library" />
-          <div className="scroll-x auto-cols-[minmax(260px,80%)] gap-4 pb-2 sm:auto-cols-[minmax(260px,46%)] lg:grid-flow-row lg:grid-cols-4 lg:overflow-visible">
+          <div className="scroll-x auto-cols-[minmax(260px,80%)] gap-4 pb-2 sm:auto-cols-[minmax(260px,46%)] lg:grid-flow-row lg:grid-cols-3 lg:overflow-visible">
             {recent.map((i) => (
               <ItemCard key={i._id} item={i} size="sm" />
             ))}

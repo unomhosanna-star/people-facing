@@ -6,9 +6,9 @@ import {KINDS, SIDES} from '@/lib/taxonomy'
 import {ItemCard, ItemRow} from './cards'
 import {Icon} from './icons'
 
-type Props = {items: ItemSummary[]; presetKinds?: string[]; showSideFilter?: boolean}
+type Props = {items: ItemSummary[]; presetKinds?: string[]; showSideFilter?: boolean; advanced?: boolean}
 
-export function Library({items, presetKinds, showSideFilter = true}: Props) {
+export function Library({items, presetKinds, showSideFilter = false, advanced = false}: Props) {
   const [kind, setKind] = useState<string>('all')
   const [side, setSide] = useState<string>('all')
   const [q, setQ] = useState('')
@@ -39,9 +39,9 @@ export function Library({items, presetKinds, showSideFilter = true}: Props) {
 
   return (
     <div>
-      <div className="sticky top-16 z-20 -mx-4 mb-6 space-y-3 bg-cream/90 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10">
+      <div className="sticky top-16 z-20 -mx-4 mb-8 flex flex-wrap items-center gap-3 bg-cream/90 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10">
         {kinds.length > 1 && (
-          <div className="scroll-x auto-cols-max gap-2" role="group" aria-label="Filter by type">
+          <div className="scroll-x min-w-0 flex-1 auto-cols-max gap-2" role="group" aria-label="Filter by type">
             <button className={chip(kind === 'all')} onClick={() => setKind('all')} aria-pressed={kind === 'all'}>All</button>
             {kinds.map((k) => (
               <button key={k.value} className={chip(kind === k.value)} onClick={() => setKind(k.value)} aria-pressed={kind === k.value}>
@@ -50,11 +50,11 @@ export function Library({items, presetKinds, showSideFilter = true}: Props) {
             ))}
           </div>
         )}
-        <div className="flex flex-wrap items-center gap-3 text-sm">
-          <label className="flex min-w-[200px] flex-1 items-center gap-2 rounded-full border border-stone bg-paper px-3.5 py-1.5 sm:max-w-xs">
+        <div className="flex items-center gap-3 text-sm">
+          {advanced && <label className="flex min-w-[200px] flex-1 items-center gap-2 rounded-full border border-stone bg-paper px-3.5 py-1.5 sm:max-w-xs">
             <Icon.search size={15} className="text-ink-soft" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter…" className="w-full bg-transparent outline-none" aria-label="Filter the library" />
-          </label>
+          </label>}
           {showSideFilter && (
             <div className="flex rounded-full border border-stone p-0.5" role="group" aria-label="Side of the suite">
               {[{value: 'all', short: 'Everything'}, ...SIDES].map((s) => (
@@ -65,26 +65,26 @@ export function Library({items, presetKinds, showSideFilter = true}: Props) {
               ))}
             </div>
           )}
-          <span className="text-ink-soft">{shown.length} {shown.length === 1 ? 'result' : 'results'}</span>
+          {advanced && <span className="text-ink-soft">{shown.length} {shown.length === 1 ? 'result' : 'results'}</span>}
           {filtered && (
             <button onClick={() => { setKind('all'); setSide('all'); setQ('') }} className="text-cobalt underline underline-offset-2 hover:text-oxblood">
               Clear
             </button>
           )}
           <div className="ml-auto flex items-center gap-2">
-            <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className="rounded-full border border-stone bg-paper px-3 py-1.5 outline-none" aria-label="Sort">
+            <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className="rounded-full border border-transparent bg-transparent px-2 py-1.5 text-ink-soft outline-none hover:border-stone" aria-label="Sort">
               <option value="relevant">Most relevant</option>
               <option value="newest">Newest</option>
               <option value="az">A–Z</option>
             </select>
-            <div className="hidden rounded-full border border-stone p-0.5 sm:flex">
+            {advanced && <div className="hidden rounded-full border border-stone p-0.5 sm:flex">
               {(['grid', 'list'] as const).map((v) => (
                 <button key={v} onClick={() => setView(v)} aria-pressed={view === v}
                   className={`rounded-full px-3 py-1 capitalize transition ${view === v ? 'bg-cobalt text-white' : 'text-ink-soft hover:text-cobalt'}`}>
                   {v}
                 </button>
               ))}
-            </div>
+            </div>}
           </div>
         </div>
       </div>

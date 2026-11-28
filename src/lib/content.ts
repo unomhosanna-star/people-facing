@@ -49,6 +49,7 @@ export type Settings = {
   about?: any[]
   resume?: any[]
   linkedin?: string
+  youtube?: string
   email?: string
   seoDescription?: string
   libraryPage?: PageCopy

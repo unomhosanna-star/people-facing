@@ -27,8 +27,14 @@ function isActive(path: string, href: string) {
   return path === href || path.startsWith(href + '/')
 }
 
-export function Shell({children, modal, index, announcement, labels = {}}: {children: React.ReactNode; modal: React.ReactNode; index: SearchEntry[]; announcement?: string; labels?: Record<string, string>}) {
-  const NAV = NAV_BASE.map((n) => ({...n, label: labels[n.key] || n.label}))
+// Shown in the menu. The other pages (case studies, tools, templates, videos) still exist
+// and are reached through the Library filters and links.
+const MENU = ['home', 'systems', 'care', 'library', 'saved']
+const BOTTOM = ['home', 'systems', 'care', 'library']
+
+export function Shell({children, modal, index, announcement, labels = {}, links = {}}: {children: React.ReactNode; modal: React.ReactNode; index: SearchEntry[]; announcement?: string; labels?: Record<string, string>; links?: {linkedin?: string; youtube?: string}}) {
+  const ALL = NAV_BASE.map((n) => ({...n, label: labels[n.key] || n.label}))
+  const NAV = ALL.filter((n) => MENU.includes(n.key))
   const path = usePathname()
   const [searchOpen, setSearchOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -87,10 +93,8 @@ export function Shell({children, modal, index, announcement, labels = {}}: {chil
             <span className="font-serif text-[1.45rem] leading-none tracking-tight">People Facing</span>
           </Link>
           {rail}
-          <div className="mt-auto px-3 text-xs leading-relaxed text-ink-soft">
+          <div className="mt-auto px-3 text-xs text-ink-soft">
             <Link href="/about" className="hover:text-oxblood">About</Link>
-            <span className="mx-1.5">·</span>
-            <span>A hospitality suite</span>
           </div>
         </aside>
 
@@ -121,9 +125,6 @@ export function Shell({children, modal, index, announcement, labels = {}}: {chil
             <Link href="/saved" className="relative grid h-10 w-10 place-items-center rounded-full hover:bg-sand sm:ml-auto" aria-label={`Saved (${saved.length})`}>
               <Icon.bookmark filled={saved.length > 0} className={saved.length ? 'text-oxblood' : ''} />
             </Link>
-            <Link href="/about" className="hidden h-9 w-9 place-items-center rounded-full bg-oxblood text-cream sm:grid" aria-label="About People Facing">
-              <Mark size={18} />
-            </Link>
           </header>
 
           <main id="main" className="min-w-0 overflow-x-clip px-4 pb-24 pt-6 sm:px-6 lg:px-10 lg:pb-16 lg:pt-8">
@@ -132,9 +133,9 @@ export function Shell({children, modal, index, announcement, labels = {}}: {chil
           <footer className="border-t border-line px-4 py-8 text-sm text-ink-soft sm:px-6 lg:px-10">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
               <span className="font-serif text-lg text-oxblood">People Facing</span>
-              <span>A hospitality suite.</span>
               <Link href="/about" className="hover:text-oxblood">About</Link>
-              <Link href="/library" className="hover:text-oxblood">Library</Link>
+              {links.linkedin && <a href={links.linkedin} target="_blank" rel="noopener" className="hover:text-oxblood">LinkedIn</a>}
+              {links.youtube && <a href={links.youtube} target="_blank" rel="noopener" className="hover:text-oxblood">YouTube</a>}
               <span className="ml-auto">© {new Date().getFullYear()}</span>
             </div>
           </footer>
@@ -163,12 +164,12 @@ export function Shell({children, modal, index, announcement, labels = {}}: {chil
 
       {/* Mobile bottom bar */}
       <nav aria-label="Quick" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-line bg-cream/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
-        {[NAV[0], NAV[3], NAV[5], NAV[8]].map(({href, label, icon: I}) => {
+        {ALL.filter((n) => BOTTOM.includes(n.key)).map(({href, label, icon: I}) => {
           const on = isActive(path, href)
           return (
             <Link key={href} href={href} className={`flex flex-col items-center gap-0.5 py-2 text-[0.68rem] ${on ? 'text-oxblood' : 'text-ink-soft'}`}>
               <I size={20} />
-              {label.split(' ')[0]}
+              {label.split(/ |&/)[0]}
             </Link>
           )
         })}

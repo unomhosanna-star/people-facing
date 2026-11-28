@@ -12,7 +12,7 @@ export default async function Page() {
   return (
     <div className="mx-auto max-w-[1240px]">
       <PageHead {...s.caseStudiesPage} title={s.caseStudiesPage?.title ?? ''} />
-      <Library items={items} presetKinds={['caseStudy']} showSideFilter={false} />
+      <Library items={items} presetKinds={['caseStudy']} />
     </div>
   )
 }

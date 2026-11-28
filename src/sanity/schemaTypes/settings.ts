@@ -95,6 +95,7 @@ export const settings = defineType({
       type: 'array',
       of: [{type: 'block', styles: [{title: 'Normal', value: 'normal'}, {title: 'Section heading', value: 'h2'}, {title: 'Sub-heading', value: 'h3'}]}],
     }),
+    defineField({group: 'about', name: 'youtube', title: 'YouTube channel URL', type: 'url'}),
     defineField({group: 'about', name: 'linkedin', title: 'LinkedIn URL', type: 'url'}),
     defineField({group: 'about', name: 'email', title: 'Contact email', type: 'string'}),
     defineField({group: 'about', name: 'seoDescription', title: 'Description for Google and link previews', type: 'text', rows: 2}),

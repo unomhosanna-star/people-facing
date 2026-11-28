@@ -20,6 +20,11 @@ export default async function About() {
             <Icon.linkedin size={17} /> LinkedIn
           </a>
         )}
+        {s.youtube && (
+          <a href={s.youtube} target="_blank" rel="noopener" className="btn btn-ghost">
+            YouTube
+          </a>
+        )}
         {s.resume?.length ? (
           <a href="/resume" className="btn btn-ghost">
             Résumé
