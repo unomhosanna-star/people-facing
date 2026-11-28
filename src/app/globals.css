@@ -16,6 +16,10 @@
   --font-serif: "Newsreader Variable", "Newsreader", Georgia, serif;
   --font-sans: "Figtree Variable", "Figtree", ui-sans-serif, system-ui, sans-serif;
 
+  /* Spacing unit. Site text is 20% smaller (see html below), so this is set
+     a little larger to give everything more breathing room than before. */
+  --spacing: 0.36rem;
+
   --radius-card: 14px;
   --shadow-card: 0 1px 2px rgb(41 36 33 / 0.04), 0 8px 24px -12px rgb(41 36 33 / 0.12);
   --shadow-lift: 0 2px 4px rgb(41 36 33 / 0.05), 0 18px 40px -18px rgb(41 36 33 / 0.25);
@@ -40,7 +44,9 @@
 
 @layer base {
   html { background: var(--color-cream); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
-  body { font-family: var(--font-sans); font-size: 16px; line-height: 1.6; }
+  /* All site text at 80% (the dashboard at /studio keeps its own sizes). */
+  html:has(#main) { font-size: 80%; }
+  body { font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; }
   ::selection { background: var(--color-oxblood); color: var(--color-cream); }
   :focus-visible { outline: 2px solid var(--color-cobalt); outline-offset: 3px; border-radius: 4px; }
   h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.015em; line-height: 1.08; }
@@ -48,8 +54,8 @@
 }
 
 @layer components {
-  .eyebrow { font-family: var(--font-sans); font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; }
-  .pill { display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 999px; padding: 0.2rem 0.6rem; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; line-height: 1.5; }
+  .eyebrow { font-family: var(--font-sans); font-size: max(0.7rem, 10.5px); letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; }
+  .pill { display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 999px; padding: 0.25rem 0.7rem; font-size: max(0.66rem, 10px); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; line-height: 1.5; }
   .card { background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-card); box-shadow: var(--shadow-card); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
   .card-hover:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
   .btn { display: inline-flex; align-items: center; gap: .55rem; border-radius: 10px; padding: .7rem 1.1rem; font-size: .92rem; font-weight: 500; transition: background .2s, color .2s, transform .2s; }
