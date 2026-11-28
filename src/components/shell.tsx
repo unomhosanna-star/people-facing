@@ -66,7 +66,7 @@ export function Shell({children, modal, index, announcement, labels = {}}: {chil
             <I size={18} />
             <span>{label}</span>
             {href === '/saved' && saved.length > 0 && (
-              <span className={`ml-auto text-xs tabular-nums ${on ? 'text-cream/80' : 'text-ink-soft'}`}>{saved.length}</span>
+              <span className="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-cobalt px-1.5 text-[0.68rem] font-semibold tabular-nums text-white">{saved.length}</span>
             )}
           </Link>
         )
@@ -109,7 +109,7 @@ export function Shell({children, modal, index, announcement, labels = {}}: {chil
             </Link>
             <button
               onClick={() => setSearchOpen(true)}
-              className="ml-auto hidden w-full max-w-md items-center gap-3 rounded-full border border-stone bg-paper/70 px-4 py-2 text-left text-sm text-ink-soft transition hover:border-ink-soft sm:flex lg:ml-0"
+              className="ml-auto hidden w-full max-w-md items-center gap-3 rounded-full border border-stone bg-paper/70 px-4 py-2 text-left text-sm text-ink-soft transition hover:border-cobalt sm:flex lg:ml-0"
             >
               <Icon.search size={16} />
               <span className="flex-1">Search the suite…</span>

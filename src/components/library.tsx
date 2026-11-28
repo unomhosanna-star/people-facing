@@ -33,7 +33,7 @@ export function Library({items, presetKinds, showSideFilter = true}: Props) {
   }, [pool, kind, side, q, sort])
 
   const chip = (on: boolean) =>
-    `whitespace-nowrap rounded-full px-3.5 py-1.5 text-[0.82rem] transition ${on ? 'bg-oxblood text-cream' : 'border border-stone text-ink-soft hover:bg-sand hover:text-ink'}`
+    `whitespace-nowrap rounded-full px-3.5 py-1.5 text-[0.82rem] transition ${on ? 'bg-cobalt text-white' : 'border border-stone text-ink-soft hover:border-cobalt/40 hover:text-cobalt'}`
 
   const filtered = kind !== 'all' || side !== 'all' || q
 
@@ -59,7 +59,7 @@ export function Library({items, presetKinds, showSideFilter = true}: Props) {
             <div className="flex rounded-full border border-stone p-0.5" role="group" aria-label="Side of the suite">
               {[{value: 'all', short: 'Everything'}, ...SIDES].map((s) => (
                 <button key={s.value} onClick={() => setSide(s.value)} aria-pressed={side === s.value}
-                  className={`rounded-full px-3 py-1 transition ${side === s.value ? 'bg-ink text-cream' : 'text-ink-soft hover:text-ink'}`}>
+                  className={`rounded-full px-3 py-1 transition ${side === s.value ? 'bg-cobalt text-white' : 'text-ink-soft hover:text-cobalt'}`}>
                   {s.short}
                 </button>
               ))}
@@ -67,7 +67,7 @@ export function Library({items, presetKinds, showSideFilter = true}: Props) {
           )}
           <span className="text-ink-soft">{shown.length} {shown.length === 1 ? 'result' : 'results'}</span>
           {filtered && (
-            <button onClick={() => { setKind('all'); setSide('all'); setQ('') }} className="text-ink-soft underline underline-offset-2 hover:text-oxblood">
+            <button onClick={() => { setKind('all'); setSide('all'); setQ('') }} className="text-cobalt underline underline-offset-2 hover:text-oxblood">
               Clear
             </button>
           )}
@@ -80,7 +80,7 @@ export function Library({items, presetKinds, showSideFilter = true}: Props) {
             <div className="hidden rounded-full border border-stone p-0.5 sm:flex">
               {(['grid', 'list'] as const).map((v) => (
                 <button key={v} onClick={() => setView(v)} aria-pressed={view === v}
-                  className={`rounded-full px-3 py-1 capitalize transition ${view === v ? 'bg-ink text-cream' : 'text-ink-soft'}`}>
+                  className={`rounded-full px-3 py-1 capitalize transition ${view === v ? 'bg-cobalt text-white' : 'text-ink-soft hover:text-cobalt'}`}>
                   {v}
                 </button>
               ))}

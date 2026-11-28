@@ -47,7 +47,7 @@ function PathCard({
         <h2 className="mt-4 text-[clamp(1.8rem,2.6vw,2.4rem)] leading-[1.06]">{headline}</h2>
         {line && <p className={`mt-3 text-[0.98rem] ${dark ? 'text-cream/85' : 'text-ink-soft'}`}>{line}</p>}
         <span className="mt-auto flex items-center gap-3 pt-8 text-[0.95rem]">
-          Explore <span className="arrow-circle !h-9 !w-9">→</span>
+          Explore <span className="arrow-circle !h-9 !w-9 transition group-hover:border-cobalt group-hover:bg-cobalt group-hover:text-white">→</span>
         </span>
       </div>
     </Link>

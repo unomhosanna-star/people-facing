@@ -83,7 +83,7 @@ export function ItemCard({item, size = 'md', priority = false}: {item: ItemSumma
           )}
           {item.access === 'paid' && item.price && <p className="mt-2 text-sm font-medium text-oxblood">{item.price}</p>}
         </div>
-        <span className="arrow-circle text-ink-soft group-hover:text-oxblood">
+        <span className="arrow-circle text-ink-soft group-hover:border-cobalt group-hover:bg-cobalt group-hover:text-white">
           <Icon.arrow size={15} />
         </span>
       </div>
@@ -101,7 +101,7 @@ export function ItemRow({item}: {item: ItemSummary}) {
         {item.summary && <span className="mt-0.5 block truncate text-sm text-ink-soft">{item.summary}</span>}
       </span>
       <StatusPill status={item.status} />
-      <Icon.arrow size={16} className="text-ink-soft transition group-hover:translate-x-1 group-hover:text-oxblood" />
+      <Icon.arrow size={16} className="text-ink-soft transition group-hover:translate-x-1 group-hover:text-cobalt" />
     </Link>
   )
 }
@@ -115,7 +115,7 @@ export function SectionHead({title, href: link, linkLabel = 'View all', eyebrow}
       </div>
       <span className="mb-3 hidden h-px flex-1 bg-line sm:block" />
       {link && (
-        <Link href={link} className="group mb-1 ml-auto flex items-center gap-2 text-sm text-ink-soft hover:text-oxblood sm:ml-0">
+        <Link href={link} className="group mb-1 ml-auto flex items-center gap-2 text-sm text-ink-soft hover:text-cobalt sm:ml-0">
           {linkLabel} <Icon.arrow size={16} className="transition group-hover:translate-x-1" />
         </Link>
       )}

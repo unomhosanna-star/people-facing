@@ -99,7 +99,7 @@ export function SearchPalette({open, onClose, index}: {open: boolean; onClose: (
               <button
                 onMouseEnter={() => setActive(i)}
                 onClick={() => go(e)}
-                className={`flex w-full items-center gap-4 rounded-xl px-3 py-2.5 text-left transition ${i === active ? 'bg-sand' : ''}`}
+                className={`flex w-full items-center gap-4 rounded-xl px-3 py-2.5 text-left transition ${i === active ? 'bg-cobalt/[0.07] ring-1 ring-cobalt/20' : ''}`}
               >
                 <span className="w-24 shrink-0 text-[0.68rem] uppercase tracking-[0.14em] text-oxblood">{kindLabel(e.kind)}</span>
                 <span className="min-w-0 flex-1">
