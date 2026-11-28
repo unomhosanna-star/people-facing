@@ -24,14 +24,16 @@ export function World({
   return (
     <div className="mx-auto max-w-[1240px]">
       <header
-        className={`relative isolate overflow-hidden rounded-[24px] px-7 py-12 sm:px-12 sm:py-16 ${dark ? 'bg-oxblood text-cream' : 'border border-line bg-sand'}`}
+        className={`relative isolate overflow-hidden rounded-[24px] ${dark ? 'bg-oxblood text-cream' : 'border border-line bg-sand'}`}
       >
         {img && (
-          <img src={img} alt="" className="absolute inset-y-0 right-0 -z-10 h-full w-1/2 object-cover opacity-90 [mask-image:linear-gradient(to_right,transparent,black_45%)] max-sm:w-full max-sm:opacity-25 animate-fade" />
+          <img src={img} alt="" className="h-44 w-full object-cover animate-fade sm:absolute sm:inset-y-0 sm:right-0 sm:-z-10 sm:h-full sm:w-1/2 sm:opacity-90 sm:[mask-image:linear-gradient(to_right,transparent,black_45%)]" />
         )}
+        <div className="px-7 py-9 sm:px-12 sm:py-16">
         <p className={`eyebrow animate-rise ${dark ? 'text-cream/75' : 'text-ink-soft'}`}>{card?.eyebrow}</p>
-        <h1 className="mt-5 max-w-[16ch] text-[clamp(2.6rem,5.6vw,4.6rem)] leading-[1.0] animate-rise [animation-delay:150ms]">{card?.headline}</h1>
+        <h1 className="mt-5 max-w-[16ch] text-[clamp(2.3rem,5.6vw,4.6rem)] leading-[1.0] animate-rise [animation-delay:150ms]">{card?.headline}</h1>
         {card?.line && <p className={`mt-4 max-w-[40ch] font-serif text-[1.45rem] italic animate-rise [animation-delay:450ms] ${dark ? 'text-cream/85' : 'text-ink-soft'}`}>{card.line}</p>}
+        </div>
       </header>
 
       {sections.map((s) => {

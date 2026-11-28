@@ -29,7 +29,7 @@ function PathCard({
     <Link
       href={href}
       style={{animationDelay: delay}}
-      className={`group relative isolate flex min-h-[280px] overflow-hidden rounded-[20px] animate-rise sm:min-h-[300px] ${
+      className={`group relative isolate flex flex-col overflow-hidden rounded-[20px] animate-rise sm:min-h-[300px] sm:flex-row ${
         dark ? 'bg-oxblood text-cream' : 'border border-line bg-sand text-ink'
       }`}
     >
@@ -37,12 +37,12 @@ function PathCard({
         <img
           src={image}
           alt=""
-          className={`absolute inset-y-0 right-0 -z-10 h-full w-[46%] object-cover transition duration-[1.2s] group-hover:scale-[1.04] ${
-            dark ? '[mask-image:linear-gradient(to_right,transparent,black_38%)]' : '[mask-image:linear-gradient(to_right,transparent,black_30%)]'
+          className={`h-40 w-full object-cover transition duration-[1.2s] group-hover:scale-[1.04] sm:absolute sm:inset-y-0 sm:right-0 sm:-z-10 sm:h-full sm:w-[46%] ${
+            dark ? 'sm:[mask-image:linear-gradient(to_right,transparent,black_38%)]' : 'sm:[mask-image:linear-gradient(to_right,transparent,black_30%)]'
           }`}
         />
       )}
-      <div className="flex max-w-[68%] flex-col p-7 sm:p-9">
+      <div className="flex flex-1 flex-col p-7 sm:max-w-[68%] sm:p-9">
         <p className={`eyebrow ${dark ? 'text-cream/75' : 'text-ink-soft'}`}>{eyebrow}</p>
         <h2 className="mt-4 text-[clamp(1.8rem,2.6vw,2.4rem)] leading-[1.06]">{headline}</h2>
         {line && <p className={`mt-3 text-[0.98rem] ${dark ? 'text-cream/85' : 'text-ink-soft'}`}>{line}</p>}
