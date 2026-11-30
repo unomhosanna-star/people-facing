@@ -1,16 +1,19 @@
-import {Shell} from '@/components/shell'
-import {getItems, getSettings} from '@/lib/content'
+import {SiteFooter, SiteHeader} from '@/components/site/chrome'
+import {getSettings} from '@/lib/content'
 
 export const dynamic = 'force-dynamic'
 
-export default async function SiteLayout({children, modal}: {children: React.ReactNode; modal: React.ReactNode}) {
-  const [items, settings] = await Promise.all([getItems(), getSettings()])
-  const index = [...items]
-    .sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)))
-    .map((i) => ({id: i._id, slug: i.slug, title: i.title, kind: i.kind, side: i.side, summary: i.summary, tags: i.tags, status: i.status}))
+export default async function SiteLayout({children}: {children: React.ReactNode}) {
+  const s = await getSettings()
   return (
-    <Shell modal={modal} index={index} announcement={settings.announcement} labels={settings.navLabels} links={{linkedin: settings.linkedin, youtube: settings.youtube}}>
-      {children}
-    </Shell>
+    <div className="min-h-screen bg-cream text-ink">
+      <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-paper focus:px-4 focus:py-2">
+        Skip to content
+      </a>
+      {s.announcement && <div className="bg-oxblood px-6 py-2.5 text-center text-[0.85rem] text-cream">{s.announcement}</div>}
+      <SiteHeader />
+      <main id="content">{children}</main>
+      <SiteFooter email={s.email} linkedin={s.linkedin} youtube={s.youtube} />
+    </div>
   )
 }

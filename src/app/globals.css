@@ -45,7 +45,6 @@
 @layer base {
   html { background: var(--color-cream); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
   /* All site text at 80% (the dashboard at /studio keeps its own sizes). */
-  html:has(#main) { font-size: 80%; }
   body { font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; }
   ::selection { background: var(--color-oxblood); color: var(--color-cream); }
   :focus-visible { outline: 2px solid var(--color-cobalt); outline-offset: 3px; border-radius: 4px; }
@@ -54,7 +53,13 @@
 }
 
 @layer components {
-  .eyebrow { font-family: var(--font-sans); font-size: max(0.7rem, 10.5px); letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; }
+  .btn-pill { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 999px; padding: .95rem 1.75rem; font-size: 1rem; line-height: 1.2; transition: background .25s, color .25s, border-color .25s; }
+  .btn-oxblood { background: var(--color-oxblood); color: var(--color-cream); }
+  .btn-oxblood:hover { background: var(--color-oxblood-deep); color: var(--color-cream); }
+  .btn-line { border: 1px solid var(--color-stone); color: var(--color-ink); }
+  .btn-line:hover { border-color: var(--color-ink); }
+  .display { font-family: var(--font-serif); font-weight: 300; letter-spacing: -0.025em; line-height: 1.0; }
+  .eyebrow { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; }
   .pill { display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 999px; padding: 0.25rem 0.7rem; font-size: max(0.66rem, 10px); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; line-height: 1.5; }
   .card { background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-card); box-shadow: var(--shadow-card); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
   .card-hover:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }

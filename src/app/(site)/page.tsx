@@ -1,107 +1,125 @@
-/* eslint-disable @next/next/no-img-element */
 import Link from 'next/link'
 import {getItems, getSettings} from '@/lib/content'
 import {imageUrl} from '@/sanity/client'
-import {ItemCard, SectionHead} from '@/components/cards'
-import {SearchBar} from '@/components/search-bar'
+import {isShopKind} from '@/lib/taxonomy'
+import {Eyebrow, JournalCard, ProductCard, SectionHead} from '@/components/site/cards'
+import {InquirySection} from '@/components/site/inquiry'
 
 export const dynamic = 'force-dynamic'
 
-function PathCard({
-  href,
-  eyebrow,
-  headline,
-  line,
-  image,
-  tone,
-  delay,
-}: {
-  href: string
-  eyebrow?: string
-  headline?: string
-  line?: string
-  image: string | null
-  tone: 'dark' | 'light'
-  delay: string
-}) {
-  const dark = tone === 'dark'
-  return (
-    <Link
-      href={href}
-      style={{animationDelay: delay}}
-      className={`group relative isolate flex flex-col overflow-hidden rounded-[20px] animate-rise sm:min-h-[300px] sm:flex-row ${
-        dark ? 'bg-oxblood text-cream' : 'border border-line bg-sand text-ink'
-      }`}
-    >
-      {image && (
-        <img
-          src={image}
-          alt=""
-          className={`h-40 w-full object-cover transition duration-[1.2s] group-hover:scale-[1.04] sm:absolute sm:inset-y-0 sm:right-0 sm:-z-10 sm:h-full sm:w-[46%] ${
-            dark ? 'sm:[mask-image:linear-gradient(to_right,transparent,black_38%)]' : 'sm:[mask-image:linear-gradient(to_right,transparent,black_30%)]'
-          }`}
-        />
-      )}
-      <div className="flex flex-1 flex-col p-7 sm:max-w-[68%] sm:p-9">
-        <p className={`eyebrow ${dark ? 'text-cream/75' : 'text-ink-soft'}`}>{eyebrow}</p>
-        <h2 className="mt-4 text-[clamp(1.8rem,2.6vw,2.4rem)] leading-[1.06]">{headline}</h2>
-        {line && <p className={`mt-3 text-[0.98rem] ${dark ? 'text-cream/85' : 'text-ink-soft'}`}>{line}</p>}
-        <span className="mt-auto flex items-center gap-3 pt-8 text-[0.95rem]">
-          Explore <span className="arrow-circle !h-9 !w-9 transition group-hover:border-cobalt group-hover:bg-cobalt group-hover:text-white">→</span>
-        </span>
-      </div>
-    </Link>
-  )
-}
-
 export default async function Home() {
   const [items, s] = await Promise.all([getItems(), getSettings()])
-  const recent = [...items]
-    .filter((i) => i.status === 'live' || i.status === 'beta')
-    .sort((a, b) => Number(b.featured ?? 0) - Number(a.featured ?? 0) || (a.order ?? 999) - (b.order ?? 999))
+  const shop = items.filter((i) => isShopKind(i.kind))
+  const ready = shop.filter((i) => !i.status || i.status === 'live' || i.status === 'beta')
+  const collection = [...ready, ...shop.filter((i) => !ready.includes(i))].slice(0, 3)
+  const journal = items
+    .filter((i) => !isShopKind(i.kind) && (!i.status || i.status === 'live'))
+    .sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)))
     .slice(0, 3)
   const hero = imageUrl(s.heroImage, 1400)
+  const teamsImg = imageUrl(s.teams?.image, 1200)
+  const [h1a, h1b] = splitForItalic(s.headline || 'Better service for better outcomes.')
 
   return (
-    <div className="mx-auto max-w-[1240px]">
-      {/* Hero */}
-      <section className="relative overflow-hidden rounded-[24px] md:grid md:min-h-[440px] md:items-center lg:min-h-[480px]">
-        {hero && (
-          <img
-            src={hero}
-            alt=""
-            className="pointer-events-none h-56 w-full rounded-[20px] object-cover animate-fade md:absolute md:right-0 md:top-0 md:h-full md:w-[54%] md:rounded-none md:[mask-image:linear-gradient(to_right,transparent,black_35%)]"
-          />
-        )}
-        <div className="relative z-10 min-w-0 py-8 sm:py-14 md:max-w-[55%] lg:pl-2">
-          <p className="eyebrow text-ink-soft animate-rise">{s.eyebrow}</p>
-          <h1 className="mt-5 max-w-[12ch] text-[clamp(3rem,6.2vw,5.2rem)] leading-[0.98] text-oxblood animate-rise [animation-delay:120ms]">
-            {s.headline}
+    <>
+      <section className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-14 px-6 pb-24 pt-16 md:px-10 md:pt-20">
+        <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-7 animate-rise">
+          <Eyebrow>{s.eyebrow}</Eyebrow>
+          <h1 className="display text-[clamp(3rem,6.2vw,5.4rem)]">
+            {h1a} <i className="text-oxblood">{h1b}</i>
           </h1>
-          <p className="mt-6 max-w-[38ch] text-[1.12rem] leading-relaxed text-ink-soft animate-rise [animation-delay:240ms]">{s.subline}</p>
-          <div className="mt-8 animate-rise [animation-delay:360ms]">
-            <SearchBar />
+          {s.subline && <p className="max-w-[34rem] text-[1.2rem] leading-[1.65] text-ink-soft">{s.subline}</p>}
+          <div className="mt-2 flex flex-wrap gap-3.5">
+            <Link href="/shop" className="btn-pill btn-oxblood">
+              Shop care kits
+            </Link>
+            <Link href="/teams" className="btn-pill btn-line">
+              Work with me
+            </Link>
           </div>
         </div>
+        {hero && (
+          <div className="min-w-0 flex-[1_1_400px] animate-fade [animation-delay:200ms]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={hero} alt="" className="h-[clamp(420px,52vw,620px)] w-full rounded-[999px_999px_16px_16px] object-cover" />
+          </div>
+        )}
       </section>
 
-      {/* Two paths */}
-      <section className="mt-6 grid gap-4 lg:grid-cols-2" aria-label="Choose a path">
-        <PathCard href="/systems" tone="dark" delay="420ms" {...s.systemsCard} image={imageUrl(s.systemsCard?.image, 900)} />
-        <PathCard href="/care" tone="light" delay="520ms" {...s.careCard} image={imageUrl(s.careCard?.image, 900)} />
-      </section>
+      {s.promises?.length ? (
+        <section className="border-y border-line bg-paper">
+          <div className="mx-auto grid max-w-[1280px] gap-8 px-6 py-8 sm:grid-cols-3 md:px-10">
+            {s.promises.map((p) => (
+              <p key={p._key ?? p.title} className="text-[0.95rem] leading-relaxed text-ink-soft">
+                <span className="font-serif text-[1.25rem] text-ink">{p.title}</span>
+                <br />
+                {p.line}
+              </p>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
-      {/* Recently added */}
-      {recent.length > 0 && (
-        <section className="mt-14">
-          <SectionHead title={s.sectionNames?.recentlyAdded ?? 'Recently added'} href="/library" linkLabel="View all in Library" />
-          <div className="scroll-x auto-cols-[minmax(260px,80%)] gap-4 pb-2 sm:auto-cols-[minmax(260px,46%)] lg:grid-flow-row lg:grid-cols-3 lg:overflow-visible">
-            {recent.map((i) => (
-              <ItemCard key={i._id} item={i} size="sm" />
+      {collection.length > 0 && (
+        <section className="mx-auto max-w-[1280px] px-6 pb-10 pt-28 md:px-10">
+          <SectionHead eyebrow="The collection" title="Thoughtful things," italic="ready to give" href="/shop" />
+          <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            {collection.map((i, k) => (
+              <ProductCard key={i._id} item={i} priority={k === 0} />
             ))}
           </div>
         </section>
       )}
-    </div>
+
+      {s.teams?.title && (
+        <section className="mx-auto max-w-[1280px] px-6 py-24 md:px-10">
+          <div className="flex flex-wrap overflow-hidden rounded-[20px] border border-line bg-paper">
+            {teamsImg && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={teamsImg} alt="" className="h-[320px] min-w-0 flex-[1_1_380px] object-cover md:h-auto md:min-h-[460px] md:self-stretch" />
+            )}
+            <div className="flex min-w-0 flex-[1_1_480px] flex-col justify-center gap-5 p-10 md:p-16">
+              <Eyebrow>{s.teams.eyebrow}</Eyebrow>
+              <h2 className="display text-[clamp(2.2rem,3.6vw,2.8rem)] leading-[1.08]">{s.teams.title}</h2>
+              {s.teams.text && <p className="text-[1.05rem] leading-[1.7] text-ink-soft">{s.teams.text}</p>}
+              {s.teams.points?.length ? (
+                <ul className="flex flex-col gap-2.5">
+                  {s.teams.points.map((p) => (
+                    <li key={p} className="flex items-baseline gap-3">
+                      <span aria-hidden="true" className="h-[7px] w-[7px] flex-none -translate-y-[2px] rounded-full bg-oxblood" />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              <Link href="/teams" className="btn-pill mt-2 self-start border border-ink text-ink hover:bg-ink hover:text-cream">
+                Start a conversation
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {journal.length > 0 && (
+        <section className="mx-auto max-w-[1280px] px-6 pb-28 pt-6 md:px-10">
+          <div className="border-t border-line pt-16">
+            <SectionHead eyebrow="Journal" title="Notes on" italic="serving people well" href="/journal" linkLabel="All entries" />
+            <div className="grid gap-10 md:grid-cols-3">
+              {journal.map((i) => (
+                <JournalCard key={i._id} item={i} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <InquirySection title={s.inquiry?.title} line={s.inquiry?.line} interests={['The Sympathy Kit', 'A program for my team', 'Something else']} />
+    </>
   )
+}
+
+/** "Better service for better outcomes." → ["Better service for better", "outcomes."] */
+function splitForItalic(s: string): [string, string] {
+  const w = s.trim().split(' ')
+  return w.length < 3 ? [s, ''] : [w.slice(0, -1).join(' '), w[w.length - 1]]
 }

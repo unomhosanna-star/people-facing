@@ -24,6 +24,8 @@ export type ItemSummary = {
   access?: 'free' | 'paid'
   price?: string
   highlights?: Highlight[]
+  topic?: string
+  format?: 'physical' | 'digital' | 'service'
 }
 
 export type Item = ItemSummary & {
@@ -36,6 +38,13 @@ export type Item = ItemSummary & {
   cta?: {label?: string; url?: string}
   facts?: {role?: string; when?: string; setting?: string; scope?: string}
   related?: ItemSummary[]
+  gallery?: Image[]
+  options?: {_key?: string; name?: string; price?: string; note?: string; includes?: string[]}[]
+  personalNote?: string
+  deliveryNote?: string
+  panels?: {_key?: string; title?: string; body?: string}[]
+  feature?: {eyebrow?: string; title?: string; text?: string; card?: string}
+  inquire?: boolean
 }
 
 export type Settings = {
@@ -61,11 +70,14 @@ export type Settings = {
   sectionNames?: Record<string, string>
   unfinishedMessage?: string
   navLabels?: Record<string, string>
+  promises?: {_key?: string; title?: string; line?: string}[]
+  teams?: {eyebrow?: string; title?: string; text?: string; points?: string[]; image?: Image}
+  inquiry?: {title?: string; line?: string}
 }
 export type PageCopy = {eyebrow?: string; title?: string; line?: string}
 
 
-const listFields = groq`_id, kind, title, "slug": slug.current, side, summary, cover, status, publishedAt, featured, order, tags, access, price, highlights`
+const listFields = groq`_id, kind, title, "slug": slug.current, side, summary, cover, status, publishedAt, featured, order, tags, access, price, highlights, topic, format`
 
 const LIST = groq`*[_type == "item" && defined(slug.current)] | order(coalesce(order, 9999) asc, publishedAt desc){${listFields}}`
 

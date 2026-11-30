@@ -44,3 +44,19 @@ export type Status = (typeof STATUSES)[number]['value']
 export const kindLabel = (k?: string) => KINDS.find((x) => x.value === k)?.label ?? 'Resource'
 export const kindVerb = (k?: string) => KINDS.find((x) => x.value === k)?.verb ?? 'Open'
 export const statusLabel = (s?: string) => STATUSES.find((x) => x.value === s)?.label ?? ''
+
+// ---- The shop and the journal ----
+// What people can get from People Facing (physical kits, digital products, tools) lives in the Shop.
+// Everything written about the work lives in the Journal.
+export const SHOP_KINDS = ['product', 'workbook', 'template', 'tool', 'recipe', 'build'] as const
+export const isShopKind = (k?: string) => (SHOP_KINDS as readonly string[]).includes(String(k))
+export const hrefFor = (i: {kind?: string; slug: string}) => (isShopKind(i.kind) ? `/shop/${i.slug}` : `/journal/${i.slug}`)
+
+export const TOPICS = [
+  {value: 'care', label: 'Care'},
+  {value: 'resident', label: 'Resident experience'},
+  {value: 'operations', label: 'Operations'},
+  {value: 'gatherings', label: 'Gatherings'},
+  {value: 'hospitality', label: 'Hospitality'},
+] as const
+export const topicLabel = (t?: string) => TOPICS.find((x) => x.value === t)?.label ?? ''

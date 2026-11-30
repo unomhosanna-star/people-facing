@@ -177,6 +177,77 @@ docs.push({
   ],
 })
 
+// The shop: the first real product, tested on a real delivery.
+docs.push({
+  _id: 'item-sympathy-kit',
+  _type: 'item',
+  kind: 'product',
+  format: 'physical',
+  topic: 'care',
+  title: 'The Sympathy Kit',
+  slug: {_type: 'slug', current: 'sympathy-kit'},
+  side: 'care',
+  summary: 'Flowers to set down, something to share, and a handwritten note from someone who knew them.',
+  status: 'live',
+  publishedAt: '2026-11-30T12:00:00Z',
+  featured: true,
+  order: 1,
+  tags: ['Care kit'],
+  access: 'paid',
+  price: 'From [YOUR PRICE]',
+  cover: {_type: 'image', _seedSrc: '/seed/calla.jpg', alt: 'A single burgundy calla lily against a warm wall'},
+  gallery: [
+    {_key: key(), _type: 'image', _seedSrc: '/seed/anthurium.jpg', alt: 'Anthuriums in a cream vase'},
+    {_key: key(), _type: 'image', _seedSrc: '/seed/lemons.jpg', alt: 'Lemons in a stone bowl beside a cobalt glass'},
+  ],
+  options: [
+    {_key: key(), _type: 'option', name: 'Essential', price: 'From [YOUR PRICE]', note: 'The core kit: flowers, something sweet, fruit and the note.',
+      includes: ['White carnations, or their favorite color, in a glass jar', 'A box of shortbread or butter cookies to have with coffee', 'Four clementines, kept whole for the days ahead', 'A handwritten note, tucked into a kraft bag']},
+    {_key: key(), _type: 'option', name: 'Considered', price: 'From [YOUR PRICE]', note: 'A fuller kit, with an extra chosen for the family’s week.',
+      includes: ['Ivory roses or white carnations in a short vase', 'Six to eight mini muffins, scones or cookies, ready for the counter', 'Clementines or pears, kept whole', 'A condolence card signed by the people who knew them', 'Your choice: hot coffee for visitors, or a meal-delivery gift card']},
+  ],
+  personalNote: 'Tell me their favorite flower, color or treat, and one small, true memory. That’s where the kit becomes theirs.',
+  deliveryNote: 'Assembled by hand and delivered locally in [YOUR AREA]. Bakery ingredient labels always included.',
+  panels: [
+    {_key: key(), _type: 'panel', title: 'How it arrives', body: 'Flowers travel upright in water. The food, fruit and note go in a simple kraft bag, so the family can set everything down without unpacking. Bakery ingredient labels stay with the food.'},
+    {_key: key(), _type: 'panel', title: 'When to send it', body: 'In the first week, when the house fills with visitors, or a little later, after everyone has gone home. Both are right; the second is often remembered longest.'},
+    {_key: key(), _type: 'panel', title: 'For care teams', body: 'Agencies can set this up as a standing program: one kit, one note template, and a simple way for caregivers to add their memory. Inquire for team pricing.'},
+  ],
+  feature: {
+    eyebrow: 'The note',
+    title: 'One real sentence is the whole gift.',
+    text: 'Flowers and food say you showed up. The note says you knew them. Ask the person who knew them best to write one small, true memory. That’s where the time goes.',
+    card: 'Dear [Family Name],\n\nWe’re so sorry for your loss. It was a privilege to care for [Name]. I’ll always remember [one small, true memory]. We brought a few things for you to enjoy or share in the days ahead. We’re thinking of you all.\n\nWith sympathy,\n[Caregiver names] and the [Agency] team',
+  },
+  inquire: true,
+})
+docs.push({
+  _id: 'item-care-team-program',
+  _type: 'item',
+  kind: 'product',
+  format: 'service',
+  topic: 'care',
+  title: 'Sympathy program for care teams',
+  slug: {_type: 'slug', current: 'care-team-program'},
+  side: 'care',
+  summary: 'A repeatable way for your caregivers to show up when a client passes.',
+  status: 'live',
+  publishedAt: '2026-11-30T11:00:00Z',
+  featured: true,
+  order: 2,
+  tags: ['For teams'],
+  access: 'paid',
+  price: 'By inquiry',
+  cover: {_type: 'image', _seedSrc: '/seed/orchids.jpg', alt: 'Deep red orchids in a brass vase beside a stack of books'},
+  options: [],
+  personalNote: 'Every kit still carries one true memory from the caregiver who knew them. The program makes that easy to collect, not optional.',
+  panels: [
+    {_key: key(), _type: 'panel', title: 'What you get', body: 'A kit standard your team can order in one message, a note template, a short guide for caregivers on writing the memory, and delivery handled for you.'},
+    {_key: key(), _type: 'panel', title: 'How it starts', body: 'A conversation about your clients, your area and how often you’d use it. Then a first kit, and a simple way to order the next one.'},
+  ],
+  inquire: true,
+})
+
 // In development: honest placeholders, shown with their status.
 const upcoming = [
   ['service-request-diagnostic', 'Service Request Diagnostic', 'tool', 'systems', 'inDevelopment', 'Assess, organize and improve how service requests move from intake to resolution.', '/seed/anthurium.jpg'],
@@ -184,7 +255,6 @@ const upcoming = [
   ['invitation-designs', 'Invitation Designs', 'template', 'care', 'comingSoon', 'Invitations and small programs for gatherings, ready to copy and make your own.', '/seed/calla.jpg'],
   ['conversation-cards', 'Conversation Cards', 'resource', 'care', 'comingSoon', 'Conversation starters for small gatherings, to print or keep on the table.', null],
   ['gathering-ideas', 'Gathering Ideas', 'gathering', 'care', 'comingSoon', 'Ideas for gatherings, from a quiet supper to a full house.', '/seed/orchids.jpg'],
-  ['hospitality-kits', 'Hospitality Kits', 'product', 'care', 'comingSoon', 'Small, considered kits for guests: the things people need and rarely think to ask for.', null],
 ]
 upcoming.forEach(([slug, title, kind, side, status, summary, img], i) => {
   const d = {
@@ -206,13 +276,33 @@ upcoming.forEach(([slug, title, kind, side, status, summary, img], i) => {
   docs.push(d)
 })
 
+const TOPIC = {
+  'parking-operations': 'operations', 'renewal-strategy': 'operations', 'curbwyse': 'operations', 'service-request-diagnostic': 'operations',
+  'resident-communications': 'resident', 'the-mailing-list': 'gatherings', 'gathering-ideas': 'gatherings', 'conversation-cards': 'gatherings',
+  'luxury-is-relief-from-vigilance': 'hospitality', 'recipe-builder': 'gatherings', 'invitation-designs': 'gatherings',
+}
+for (const d of docs) if (!d.topic && TOPIC[d.slug.current]) d.topic = TOPIC[d.slug.current]
+
 const settings = {
   _id: 'settings',
   _type: 'settings',
-  eyebrow: 'A hospitality suite',
+  eyebrow: 'The business of serving people well',
   headline: 'Better service for better outcomes.',
   subline: 'Exploring service delivery systems at both the macro and micro scale.',
-  heroImage: {_type: 'image', _seedSrc: '/seed/calla.jpg'},
+  heroImage: {_type: 'image', _seedSrc: '/seed/anthurium.jpg'},
+  promises: [
+    {_key: 'p1', title: 'Ready as it arrives.', line: 'Nothing to assemble, nothing to figure out.'},
+    {_key: 'p2', title: 'Personal by design.', line: 'One true detail from someone who knew them.'},
+    {_key: 'p3', title: 'Built from real work.', line: 'Every kit and guide is tested on a real delivery.'},
+  ],
+  teams: {
+    eyebrow: 'For teams',
+    title: 'Service systems for the people your customers meet.',
+    text: 'For property managers, care agencies and hospitality teams: the guides, checklists and rituals that let staff answer once, consistently, and spend their judgment where it matters.',
+    points: ['Care and bereavement programs', 'Resident guides, newsletters and move-in', 'Operations fixes: renewals, parking, SOPs'],
+    image: {_type: 'image', _seedSrc: '/seed/stair.jpg'},
+  },
+  inquiry: {title: 'Tell me who you’re caring for.', line: 'A kit for one family, a program for your team, or something that doesn’t exist yet. I reply personally, usually within two days.'},
   systemsCard: {
     eyebrow: 'Service delivery systems',
     headline: 'Hospitality is people-facing.',

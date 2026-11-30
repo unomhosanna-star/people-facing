@@ -1,5 +1,5 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
-import {KINDS, SIDES, STATUSES} from '../../lib/taxonomy'
+import {KINDS, SIDES, STATUSES, TOPICS} from '../../lib/taxonomy'
 
 const show = (...kinds: string[]) => ({document}: {document?: Record<string, unknown>}) =>
   !kinds.includes(String(document?.kind ?? ''))
@@ -13,6 +13,7 @@ export const item = defineType({
     {name: 'content', title: 'Writing & media'},
     {name: 'files', title: 'Files, links & selling'},
     {name: 'details', title: 'Details'},
+    {name: 'shop', title: 'Shop page'},
   ],
   fields: [
     defineField({
@@ -41,6 +42,14 @@ export const item = defineType({
       options: {list: SIDES.map((s) => ({title: s.label, value: s.value})), layout: 'radio'},
       initialValue: 'systems',
       validation: (r) => r.required(),
+    }),
+    defineField({
+      name: 'topic',
+      title: 'Topic',
+      description: 'Groups journal entries and products (care, resident experience, operations, gatherings, hospitality).',
+      type: 'string',
+      group: 'main',
+      options: {list: TOPICS.map((t) => ({title: t.label, value: t.value})), layout: 'radio'},
     }),
     defineField({
       name: 'summary',
@@ -228,6 +237,64 @@ export const item = defineType({
         }),
       ],
     }),
+    // Shop page
+    defineField({
+      name: 'format',
+      title: 'Physical or digital?',
+      type: 'string',
+      group: 'shop',
+      options: {list: [{title: 'Physical (assembled and delivered)', value: 'physical'}, {title: 'Digital (download or link)', value: 'digital'}, {title: 'Service (by conversation)', value: 'service'}], layout: 'radio'},
+    }),
+    defineField({
+      name: 'gallery',
+      title: 'More photos',
+      type: 'array',
+      group: 'shop',
+      of: [defineArrayMember({type: 'image', options: {hotspot: true}, fields: [{name: 'alt', type: 'string', title: 'Describe the image'}]})],
+    }),
+    defineField({
+      name: 'options',
+      title: 'Sizes or versions',
+      description: 'For example Essential and Considered. Each has its own price and list of what is inside.',
+      type: 'array',
+      group: 'shop',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'option',
+          fields: [
+            {name: 'name', type: 'string'},
+            {name: 'price', type: 'string', title: 'Price (as shown, e.g. From $45)'},
+            {name: 'note', type: 'string', title: 'One line about this option'},
+            {name: 'includes', type: 'array', title: 'What is inside', of: [{type: 'string'}]},
+          ],
+          preview: {select: {title: 'name', subtitle: 'price'}},
+        }),
+      ],
+    }),
+    defineField({name: 'personalNote', title: 'The personal detail (callout)', type: 'text', rows: 3, group: 'shop'}),
+    defineField({name: 'deliveryNote', title: 'Small print under the buttons', type: 'string', group: 'shop'}),
+    defineField({
+      name: 'panels',
+      title: 'Details (open and close)',
+      type: 'array',
+      group: 'shop',
+      of: [defineArrayMember({type: 'object', name: 'panel', fields: [{name: 'title', type: 'string'}, {name: 'body', type: 'text', rows: 4}], preview: {select: {title: 'title'}}})],
+    }),
+    defineField({
+      name: 'feature',
+      title: 'Feature section',
+      description: 'An optional section under the product, like the note on the Sympathy Kit.',
+      type: 'object',
+      group: 'shop',
+      fields: [
+        {name: 'eyebrow', type: 'string', title: 'Small label'},
+        {name: 'title', type: 'string'},
+        {name: 'text', type: 'text', rows: 4},
+        {name: 'card', type: 'text', rows: 8, title: 'Card text (shown like a handwritten note)'},
+      ],
+    }),
+    defineField({name: 'inquire', title: 'Show the inquiry form', type: 'boolean', group: 'shop', initialValue: true}),
     defineField({name: 'tags', type: 'array', group: 'details', of: [{type: 'string'}], options: {layout: 'tags'}}),
     defineField({
       name: 'related',

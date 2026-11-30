@@ -1,27 +1,13 @@
-import type {Metadata} from 'next'
-import {notFound} from 'next/navigation'
-import {getSettings, getItem} from '@/lib/content'
-import {imageUrl} from '@/sanity/client'
-import {ItemView} from '@/components/item-view'
+import {notFound, redirect} from 'next/navigation'
+import {getItem} from '@/lib/content'
+import {hrefFor} from '@/lib/taxonomy'
 
 export const dynamic = 'force-dynamic'
 
-export async function generateMetadata({params}: {params: Promise<{slug: string}>}): Promise<Metadata> {
+/** Old /library/… links go to the item's new home in the shop or the journal. */
+export default async function OldLibraryLink({params}: {params: Promise<{slug: string}>}) {
   const {slug} = await params
   const item = await getItem(slug)
-  if (!item) return {}
-  const img = imageUrl(item.cover, 1200)
-  return {
-    title: item.title,
-    description: item.summary,
-    alternates: {canonical: `/library/${slug}`},
-    openGraph: {title: item.title, description: item.summary, type: 'article', ...(img ? {images: [img]} : {})},
-  }
-}
-
-export default async function ItemPage({params}: {params: Promise<{slug: string}>}) {
-  const {slug} = await params
-  const [item, s] = await Promise.all([getItem(slug), getSettings()])
   if (!item) notFound()
-  return <ItemView item={item} unfinishedMessage={s.unfinishedMessage} />
+  redirect(hrefFor(item))
 }

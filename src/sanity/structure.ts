@@ -5,6 +5,8 @@ export const structure: StructureResolver = (S) =>
   S.list()
     .title('People Facing')
     .items([
+      S.listItem().title('Inquiries').id('inquiries').child(S.documentTypeList('inquiry').title('Inquiries').defaultOrdering([{field: 'receivedAt', direction: 'desc'}])),
+      S.divider(),
       S.listItem().title('Everything').id('all').child(S.documentTypeList('item').title('Everything').defaultOrdering([{field: 'publishedAt', direction: 'desc'}])),
       S.divider(),
       ...SIDES.map((side) =>
