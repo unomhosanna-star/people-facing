@@ -24,7 +24,7 @@ export function ItemView({item, inModal = false, unfinishedMessage}: {item: Item
   const isEssay = item.kind === 'essay'
 
   return (
-    <article className="mx-auto min-w-0 max-w-[1080px]">
+    <article className="mx-auto min-w-0 max-w-[900px]">
       {!inModal && (
         <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-sm text-ink-soft">
           <Link href="/library" className="hover:text-oxblood">Library</Link>
@@ -40,8 +40,8 @@ export function ItemView({item, inModal = false, unfinishedMessage}: {item: Item
           <StatusPill status={item.status} />
           {item.publishedAt && !unfinished && <span className="ml-1 text-sm text-ink-soft">{fmtDate(item.publishedAt)}</span>}
         </div>
-        <h1 className={`max-w-[18ch] text-[clamp(2.4rem,5.4vw,4.3rem)] leading-[1.02] ${isEssay ? 'italic' : ''}`}>{item.title}</h1>
-        {item.summary && <p className="mt-5 max-w-[60ch] text-[1.12rem] leading-relaxed text-ink-soft">{item.summary}</p>}
+        <h1 className={`max-w-[20ch] text-[clamp(1.9rem,4vw,3.2rem)] font-light leading-[1.04] ${isEssay ? 'italic' : ''}`}>{item.title}</h1>
+        {item.summary && <p className="mt-4 max-w-[62ch] text-[1rem] leading-relaxed text-ink-soft">{item.summary}</p>}
 
         <div className="mt-7 flex flex-wrap items-center gap-2.5">
           {item.access === 'paid' && item.buyUrl && (
@@ -85,7 +85,7 @@ export function ItemView({item, inModal = false, unfinishedMessage}: {item: Item
             <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
               {item.highlights.map((h, i) => (
                 <div key={h._key ?? i} className={`rounded-[14px] p-5 ${i === 0 ? 'bg-oxblood text-cream' : 'border border-line bg-paper'}`}>
-                  <div className="font-serif text-[clamp(2rem,3.4vw,2.8rem)] leading-none">{h.value}</div>
+                  <div className="font-serif text-[clamp(1.5rem,2.6vw,2.1rem)] font-light leading-none">{h.value}</div>
                   <div className={`mt-3 text-[0.85rem] leading-snug ${i === 0 ? 'text-cream/80' : 'text-ink-soft'}`}>{h.label}</div>
                 </div>
               ))}

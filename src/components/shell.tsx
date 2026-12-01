@@ -26,7 +26,7 @@ function isActive(path: string, href: string) {
 }
 
 const itemClass = (on: boolean) =>
-  `flex items-center gap-3 rounded-[10px] px-3 py-2 text-[0.95rem] transition ${
+  `flex items-center gap-2.5 rounded-[8px] px-2.5 py-1.5 text-[0.88rem] transition ${
     on ? 'bg-blush font-medium text-oxblood' : 'text-ink hover:bg-sand'
   }`
 
@@ -74,21 +74,21 @@ export function Shell({
   }, [])
 
   const rail = (
-    <div className="flex flex-1 flex-col gap-7">
+    <div className="flex flex-1 flex-col gap-6">
       <nav aria-label="Explore" className="flex flex-col gap-0.5">
         <p className="mb-1.5 px-3 text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-ink-soft">Explore</p>
         {NAV.map(({href, label, icon: I}) => {
           const on = isActive(path, href)
           return (
             <Link key={href} href={href} aria-current={on ? 'page' : undefined} className={itemClass(on)}>
-              <I size={18} />
+              <I size={15} />
               <span>{label}</span>
             </Link>
           )
         })}
       </nav>
 
-      <nav aria-label="Tools and demos" className="flex flex-col gap-0.5">
+      <nav aria-label="Tools and demos" className="flex flex-col gap-0.5 border-t border-line pt-6">
         <p className="mb-1.5 px-3 text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-ink-soft">{labels.tools || 'Tools & demos'}</p>
         {tools.map((t) => {
           const href = `/library/${t.slug}`
@@ -100,14 +100,14 @@ export function Shell({
             </Link>
           )
         })}
-        <Link href="/tools" className="px-3 py-2 text-[0.88rem] text-ink-soft hover:text-cobalt">
+        <Link href="/tools" className="px-2.5 py-1.5 text-[0.82rem] text-ink-soft hover:text-cobalt">
           All tools →
         </Link>
       </nav>
 
-      <div className="mt-auto flex flex-col gap-3 rounded-[14px] bg-ink p-4 text-cream">
-        <p className="font-serif text-[1.15rem] leading-snug">{callLine || 'Want it built into your operation?'}</p>
-        <a href={callHref} className="rounded-full bg-cobalt px-4 py-2.5 text-center text-[0.9rem] font-medium text-white transition hover:bg-[#0f2ad6]">
+      <div className="mt-auto flex flex-col gap-2.5 rounded-[12px] bg-ink p-4 text-cream">
+        <p className="font-serif text-[1rem] leading-snug">{callLine || 'Want it built into your operation?'}</p>
+        <a href={callHref} className="rounded-full bg-cobalt px-3 py-2 text-center text-[0.82rem] font-medium text-white transition hover:bg-[#0f2ad6]">
           Book a call
         </a>
       </div>
@@ -119,12 +119,12 @@ export function Shell({
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-ink focus:px-3 focus:py-2 focus:text-cream">
         Skip to content
       </a>
-      <div className="min-h-dvh lg:grid lg:grid-cols-[248px_1fr]">
+      <div className="min-h-dvh lg:grid lg:grid-cols-[208px_1fr]">
         {/* Desktop sidebar */}
-        <aside className="sticky top-0 hidden h-dvh flex-col overflow-y-auto border-r border-line bg-paper px-4 pb-5 pt-6 lg:flex">
-          <Link href="/" className="mb-8 flex items-center gap-2 px-2 text-oxblood" aria-label="People Facing, home">
-            <Mark size={26} />
-            <span className="font-serif text-[1.45rem] leading-none tracking-tight">People Facing</span>
+        <aside className="sticky top-0 hidden h-dvh flex-col overflow-y-auto border-r border-line bg-paper px-3.5 pb-5 pt-6 lg:flex">
+          <Link href="/" className="mb-7 flex items-center gap-2 px-2 text-oxblood" aria-label="People Facing, home">
+            <Mark size={20} />
+            <span className="font-serif text-[1.15rem] leading-none tracking-tight">People Facing</span>
           </Link>
           {rail}
         </aside>
@@ -134,7 +134,7 @@ export function Shell({
             <div className="bg-oxblood px-4 py-2 text-center text-[0.8rem] tracking-wide text-cream">{announcement}</div>
           ) : null}
           {/* Top bar */}
-          <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line/70 bg-cream/85 px-4 backdrop-blur-md sm:px-6 lg:px-10">
+          <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-cream/85 px-4 backdrop-blur-md sm:px-6 lg:px-16">
             <button className="grid h-10 w-10 place-items-center rounded-full hover:bg-sand lg:hidden" onClick={() => setMenuOpen(true)} aria-label="Open menu">
               <Icon.menu />
             </button>
@@ -144,7 +144,7 @@ export function Shell({
             </Link>
             <button
               onClick={() => setSearchOpen(true)}
-              className="ml-auto hidden w-full max-w-md items-center gap-3 rounded-full border border-stone bg-paper/70 px-4 py-2 text-left text-sm text-ink-soft transition hover:border-cobalt sm:flex lg:ml-0"
+              className="ml-auto hidden w-full max-w-sm items-center gap-2.5 rounded-full border border-stone bg-paper/70 px-3.5 py-1.5 text-left text-[0.82rem] text-ink-soft transition hover:border-cobalt sm:flex lg:ml-0"
             >
               <Icon.search size={16} />
               <span className="flex-1">Search systems, kits, case studies…</span>
@@ -158,10 +158,10 @@ export function Shell({
             </Link>
           </header>
 
-          <main id="main" className="min-w-0 overflow-x-clip px-4 pb-24 pt-6 sm:px-6 lg:px-10 lg:pb-16 lg:pt-8">
+          <main id="main" className="min-w-0 overflow-x-clip px-5 pb-24 pt-8 sm:px-8 lg:px-16 lg:pb-20 lg:pt-12">
             {children}
           </main>
-          <footer className="border-t border-line px-4 py-8 text-sm text-ink-soft sm:px-6 lg:px-10">
+          <footer className="border-t border-line px-5 py-8 text-[0.82rem] text-ink-soft sm:px-8 lg:px-16">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
               <span className="font-serif text-lg text-oxblood">People Facing</span>
               <Link href="/about" className="hover:text-oxblood">About</Link>

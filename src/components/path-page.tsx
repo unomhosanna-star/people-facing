@@ -8,17 +8,17 @@ type Group = {title: string; items: ItemSummary[]; href?: string}
 export function PathPage({card, groups, empty}: {card?: Card; groups: Group[]; empty?: string}) {
   const shown = groups.filter((g) => g.items.length)
   return (
-    <div className="mx-auto max-w-[1240px]">
-      <header className="flex flex-col gap-3 pb-8 pt-2 animate-rise">
+    <div className="mx-auto max-w-[1040px]">
+      <header className="mb-10 flex flex-col gap-2.5 border-b border-line pb-10 animate-rise">
         {card?.eyebrow && <p className="eyebrow text-oxblood">{card.eyebrow}</p>}
-        <h1 className="max-w-[22ch] text-[clamp(2.4rem,4.6vw,3.6rem)] font-light leading-[1.04] tracking-[-0.02em]">{card?.headline}</h1>
-        {card?.line && <p className="max-w-[60ch] text-[1.1rem] leading-relaxed text-ink-soft">{card.line}</p>}
+        <h1 className="max-w-[24ch] text-[clamp(1.9rem,3.4vw,2.7rem)] font-light leading-[1.06] tracking-[-0.02em]">{card?.headline}</h1>
+        {card?.line && <p className="max-w-[62ch] text-[0.98rem] leading-relaxed text-ink-soft">{card.line}</p>}
       </header>
       {!shown.length && empty && <p className="rounded-2xl border border-dashed border-stone p-8 text-ink-soft">{empty}</p>}
       {shown.map((g, n) => (
-        <section key={g.title} className={n ? 'mt-14' : ''}>
+        <section key={g.title} className={n ? 'mt-14 border-t border-line pt-12' : ''}>
           {shown.length > 1 && <SectionHead title={g.title} href={g.href} />}
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
             {g.items.map((i) => <ItemCard key={i._id} item={i} />)}
           </div>
         </section>

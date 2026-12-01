@@ -11,10 +11,7 @@ export default async function Residential() {
   return (
     <PathPage
       card={s.systemsCard}
-      groups={[
-        {title: 'Systems & case studies', items: readyFirst(mine.filter((i) => !tools.includes(i.kind)))},
-        {title: s.navLabels?.tools || 'Tools & demos', items: readyFirst(mine.filter((i) => tools.includes(i.kind))), href: '/tools'},
-      ]}
+      groups={[{title: 'Systems & case studies', items: readyFirst(mine.filter((i) => !tools.includes(i.kind)))}]}
     />
   )
 }

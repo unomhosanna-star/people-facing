@@ -94,7 +94,7 @@ export function Library({items, presetKinds, showSideFilter = false, advanced = 
           Nothing here yet. New things are added all the time.
         </div>
       ) : view === 'grid' ? (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {shown.map((i) => (
             <ItemCard key={i._id} item={i} />
           ))}
@@ -112,10 +112,10 @@ export function Library({items, presetKinds, showSideFilter = false, advanced = 
 
 export function PageHead({eyebrow, title, line}: {eyebrow?: string; title: string; line?: string}) {
   return (
-    <header className="mb-8 animate-rise">
+    <header className="mb-10 border-b border-line pb-8 animate-rise">
       {eyebrow && <p className="eyebrow mb-3 text-ink-soft">{eyebrow}</p>}
-      <h1 className="text-[clamp(2.6rem,5vw,4rem)] leading-[1.02]">{title}</h1>
-      {line && <p className="mt-3 max-w-[58ch] font-serif text-xl italic text-ink-soft">{line}</p>}
+      <h1 className="text-[clamp(1.9rem,3.6vw,2.9rem)] font-light leading-[1.04]">{title}</h1>
+      {line && <p className="mt-2.5 max-w-[58ch] font-serif text-[1.05rem] italic text-ink-soft">{line}</p>}
     </header>
   )
 }

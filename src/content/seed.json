@@ -3314,15 +3314,14 @@
     "current": "sympathy-kit"
    },
    "side": "care",
-   "summary": "Flowers to set down, something to share, and a handwritten note from someone who knew them. For care and property teams.",
+   "summary": "Flowers to set down, something to share, and a handwritten note from someone who knew them.",
    "status": "live",
    "publishedAt": "2026-11-30T12:00:00Z",
    "featured": true,
    "order": 8,
    "tags": [
     "Kit",
-    "Care teams",
-    "Property teams"
+    "Sympathy"
    ],
    "cover": {
     "_type": "image",

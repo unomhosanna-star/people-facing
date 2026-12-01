@@ -27,14 +27,6 @@ const pageCopy = (name: string, title: string) =>
   })
 
 const SECTION_NAMES = [
-  ['systemsCaseStudies', 'Service systems: case studies'],
-  ['systemsBuilds', 'Service systems: product builds & tools'],
-  ['systemsEssays', 'Service systems: essays'],
-  ['systemsWatch', 'Service systems: videos'],
-  ['systemsResources', 'Service systems: workbooks & resources'],
-  ['careApps', 'Care: apps & templates'],
-  ['careGatherings', 'Care: gatherings, recipes & kits'],
-  ['careWatch', 'Care: watch & read'],
   ['recentlyAdded', 'Home: recently added'],
 ]
 

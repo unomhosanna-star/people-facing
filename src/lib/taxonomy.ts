@@ -3,10 +3,10 @@
 
 export const KINDS = [
   {value: 'caseStudy', label: 'Case study', plural: 'Case studies', verb: 'Read'},
-  {value: 'build', label: 'Product build', plural: 'Product builds', verb: 'Explore'},
+  {value: 'build', label: 'Demo', plural: 'Demos', verb: 'Try'},
   {value: 'essay', label: 'Essay', plural: 'Essays', verb: 'Read'},
   {value: 'video', label: 'Video', plural: 'Videos', verb: 'Watch'},
-  {value: 'tool', label: 'Tool', plural: 'Tools & apps', verb: 'Use'},
+  {value: 'tool', label: 'Tool', plural: 'Tools', verb: 'Use'},
   {value: 'workbook', label: 'Workbook', plural: 'Workbooks', verb: 'Download'},
   {value: 'template', label: 'Template', plural: 'Templates', verb: 'Customize'},
   {value: 'gathering', label: 'Gathering', plural: 'Gatherings', verb: 'Explore'},
