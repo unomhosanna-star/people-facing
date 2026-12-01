@@ -937,7 +937,7 @@
     "_type": "slug",
     "current": "the-mailing-list"
    },
-   "side": "systems",
+   "side": "care",
    "summary": "How I turned a 20-person lunch into a community of 300 returning members, young diaspora Africans in Boston, and the playbook behind it.",
    "status": "live",
    "publishedAt": "2026-10-09T12:00:00Z",
@@ -3235,6 +3235,253 @@
    ]
   },
   {
+   "_id": "item-renewal-calculator",
+   "_type": "item",
+   "kind": "tool",
+   "title": "Renewal offer calculator",
+   "slug": {
+    "_type": "slug",
+    "current": "renewal-calculator"
+   },
+   "side": "systems",
+   "summary": "How much can you offer per lease before it costs more than a move-out? The math from the renewal playbook, ready to use.",
+   "status": "live",
+   "publishedAt": "2026-12-01T12:00:00Z",
+   "featured": true,
+   "order": 7,
+   "tags": [
+    "Tool",
+    "Renewals",
+    "Retention"
+   ],
+   "embedUrl": "/demos/renewal-calculator",
+   "cta": {
+    "label": "Open the calculator in a new tab",
+    "url": "/demos/renewal-calculator"
+   },
+   "access": "free",
+   "related": [
+    {
+     "_key": "kbx",
+     "_type": "reference",
+     "_ref": "item-renewal-strategy"
+    }
+   ],
+   "body": [
+    {
+     "_type": "block",
+     "_key": "kby",
+     "style": "normal",
+     "markDefs": [
+      {
+       "_key": "kc0",
+       "_type": "link",
+       "href": "/library/renewal-strategy"
+      }
+     ],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kbz",
+       "text": "The most you can offer per lease is what one move-out costs, divided by the leases in the cohort. If the offer prevents a single move-out, it pays for itself. The reasoning is in the ",
+       "marks": []
+      },
+      {
+       "_type": "span",
+       "_key": "kc1",
+       "text": "renewal case study",
+       "marks": [
+        "kc0"
+       ]
+      },
+      {
+       "_type": "span",
+       "_key": "kc2",
+       "text": ".",
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_id": "item-sympathy-kit",
+   "_type": "item",
+   "kind": "product",
+   "title": "The Sympathy Kit",
+   "slug": {
+    "_type": "slug",
+    "current": "sympathy-kit"
+   },
+   "side": "care",
+   "summary": "Flowers to set down, something to share, and a handwritten note from someone who knew them. For care and property teams.",
+   "status": "live",
+   "publishedAt": "2026-11-30T12:00:00Z",
+   "featured": true,
+   "order": 8,
+   "tags": [
+    "Kit",
+    "Care teams",
+    "Property teams"
+   ],
+   "cover": {
+    "_type": "image",
+    "_seedSrc": "/seed/calla.jpg",
+    "alt": "A single burgundy calla lily against a warm wall"
+   },
+   "access": "free",
+   "body": [
+    {
+     "_type": "block",
+     "_key": "kc3",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kc4",
+       "text": "A small, repeatable way to show up for a family in the first days of grief, without every gesture becoming a project.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kc5",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kc6",
+       "text": "What’s in it",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kc7",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kc8",
+       "text": "Flowers in a jar, ready to set down. No vase, no arranging.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "kc9",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kca",
+       "text": "Something to share with whoever stops by. Nothing to prepare.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "kcb",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kcc",
+       "text": "A handwritten note from the people who knew them.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "kcd",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kce",
+       "text": "One personal detail: a favourite flower or treat, and one true sentence.",
+       "marks": []
+      }
+     ],
+     "listItem": "bullet",
+     "level": 1
+    },
+    {
+     "_type": "block",
+     "_key": "kcf",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kcg",
+       "text": "How it works",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kch",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kci",
+       "text": "The core never changes: flowers, food to put out, and a note. The family’s circumstances decide the extras: coffee if visitors are expected, a gift card if not. Memory decides the personal detail.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kcj",
+     "style": "h2",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kck",
+       "text": "The note",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "_key": "kcl",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "kcm",
+       "text": "Dear [Family name], we were so sorry to hear about [Name]. We’ll always remember [one true sentence]. We brought a few things for you to enjoy or share in the days ahead. We’re thinking of you all. With sympathy, [Caregiver names] and the [Agency] team.",
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
    "_id": "item-service-request-diagnostic",
    "_type": "item",
    "kind": "tool",
@@ -3250,115 +3497,23 @@
    "featured": false,
    "order": 10,
    "tags": [],
-   "access": "free",
-   "cover": {
-    "_type": "image",
-    "_seedSrc": "/seed/anthurium.jpg",
-    "alt": ""
-   }
+   "access": "free"
   },
   {
-   "_id": "item-recipe-builder",
+   "_id": "item-faithworks",
    "_type": "item",
-   "kind": "tool",
-   "title": "Hosting Recipe Builder",
+   "kind": "caseStudy",
+   "title": "FaithWorks",
    "slug": {
     "_type": "slug",
-    "current": "recipe-builder"
+    "current": "faithworks"
    },
    "side": "care",
-   "summary": "Tell it what food you have and who’s coming, and get recipes and ideas for hosting them.",
+   "summary": "Supporting growth in a faith community. Written up as it happens.",
    "status": "inDevelopment",
    "publishedAt": "2026-11-21T12:00:00Z",
    "featured": false,
    "order": 11,
-   "tags": [],
-   "access": "free",
-   "cover": {
-    "_type": "image",
-    "_seedSrc": "/seed/lemons.jpg",
-    "alt": ""
-   }
-  },
-  {
-   "_id": "item-invitation-designs",
-   "_type": "item",
-   "kind": "template",
-   "title": "Invitation Designs",
-   "slug": {
-    "_type": "slug",
-    "current": "invitation-designs"
-   },
-   "side": "care",
-   "summary": "Invitations and small programs for gatherings, ready to copy and make your own.",
-   "status": "comingSoon",
-   "publishedAt": "2026-11-22T12:00:00Z",
-   "featured": false,
-   "order": 12,
-   "tags": [],
-   "access": "free",
-   "cover": {
-    "_type": "image",
-    "_seedSrc": "/seed/calla.jpg",
-    "alt": ""
-   }
-  },
-  {
-   "_id": "item-conversation-cards",
-   "_type": "item",
-   "kind": "resource",
-   "title": "Conversation Cards",
-   "slug": {
-    "_type": "slug",
-    "current": "conversation-cards"
-   },
-   "side": "care",
-   "summary": "Conversation starters for small gatherings, to print or keep on the table.",
-   "status": "comingSoon",
-   "publishedAt": "2026-11-23T12:00:00Z",
-   "featured": false,
-   "order": 13,
-   "tags": [],
-   "access": "free"
-  },
-  {
-   "_id": "item-gathering-ideas",
-   "_type": "item",
-   "kind": "gathering",
-   "title": "Gathering Ideas",
-   "slug": {
-    "_type": "slug",
-    "current": "gathering-ideas"
-   },
-   "side": "care",
-   "summary": "Ideas for gatherings, from a quiet supper to a full house.",
-   "status": "comingSoon",
-   "publishedAt": "2026-11-24T12:00:00Z",
-   "featured": false,
-   "order": 14,
-   "tags": [],
-   "access": "free",
-   "cover": {
-    "_type": "image",
-    "_seedSrc": "/seed/orchids.jpg",
-    "alt": ""
-   }
-  },
-  {
-   "_id": "item-hospitality-kits",
-   "_type": "item",
-   "kind": "product",
-   "title": "Hospitality Kits",
-   "slug": {
-    "_type": "slug",
-    "current": "hospitality-kits"
-   },
-   "side": "care",
-   "summary": "Small, considered kits for guests: the things people need and rarely think to ask for.",
-   "status": "comingSoon",
-   "publishedAt": "2026-11-25T12:00:00Z",
-   "featured": false,
-   "order": 15,
    "tags": [],
    "access": "free"
   }
@@ -3366,228 +3521,47 @@
  "settings": {
   "_id": "settings",
   "_type": "settings",
-  "eyebrow": "A hospitality suite",
+  "eyebrow": "The business of serving people well",
   "headline": "Better service for better outcomes.",
-  "subline": "Exploring service delivery systems at both the macro and micro scale.",
+  "subline": "Service delivery systems for residential and experiential teams, built from real work and free to use.",
   "heroImage": {
    "_type": "image",
-   "_seedSrc": "/seed/calla.jpg"
+   "_seedSrc": "/seed/anthurium.jpg"
   },
   "systemsCard": {
-   "eyebrow": "Service delivery systems",
-   "headline": "Hospitality is people-facing.",
-   "line": "The systems behind it should be too.",
+   "eyebrow": "Residential",
+   "headline": "For property teams, from move-in day to renewal.",
+   "line": "Systems that hold up on an ordinary Tuesday, not just on a good day. Each one comes from real work in a 200-unit community.",
    "image": {
     "_type": "image",
     "_seedSrc": "/seed/stair.jpg"
    }
   },
   "careCard": {
-   "eyebrow": "Care, gatherings & everyday hospitality",
-   "headline": "Tools and ideas for showing people they were considered.",
-   "line": "We’re all here to make each other’s lives better.",
+   "eyebrow": "Gatherings",
+   "headline": "For communities that run on more than goodwill.",
+   "line": "How people find each other, show up and keep coming back.",
    "image": {
     "_type": "image",
-    "_seedSrc": "/seed/lemons.jpg"
+    "_seedSrc": "/seed/orchids.jpg"
    }
   },
-  "about": [
-   {
-    "_type": "block",
-    "_key": "kbx",
-    "style": "normal",
-    "markDefs": [],
-    "children": [
-     {
-      "_type": "span",
-      "_key": "kby",
-      "text": "People Facing is a hospitality suite exploring better service delivery systems, at the scale of an organization and at the scale of a dinner table.",
-      "marks": []
-     }
-    ]
-   },
-   {
-    "_type": "block",
-    "_key": "kbz",
-    "style": "normal",
-    "markDefs": [],
-    "children": [
-     {
-      "_type": "span",
-      "_key": "kc0",
-      "text": "It’s built and written by Hosanna Unom, an operations professional with 7+ years across luxury residential, hospitality, consulting and events. She uses hospitality as a tool for business growth: finding the friction in customer touchpoints, figuring out what’s causing it, and building the processes and tools that fix it.",
-      "marks": []
-     }
-    ]
+  "kitsCard": {
+   "eyebrow": "Kits",
+   "headline": "Ready-made moments, with a free guide.",
+   "line": "Kits any team that looks after people can use as they are, or make themselves.",
+   "image": {
+    "_type": "image",
+    "_seedSrc": "/seed/calla.jpg"
    }
-  ],
-  "resume": [
-   {
-    "_type": "block",
-    "_key": "kc1",
-    "style": "normal",
-    "markDefs": [],
-    "children": [
-     {
-      "_type": "span",
-      "_key": "kc2",
-      "text": "Operations professional with 7+ years across luxury residential, hospitality, consulting and events. I use hospitality as a tool for business growth: finding the friction in customer touchpoints, figuring out what’s causing it, and building the processes and tools that fix it.",
-      "marks": []
-     }
-    ]
-   },
-   {
-    "_type": "block",
-    "_key": "kc3",
-    "style": "h2",
-    "markDefs": [],
-    "children": [
-     {
-      "_type": "span",
-      "_key": "kc4",
-      "text": "Experience",
-      "marks": []
-     }
-    ]
-   },
-   {
-    "_type": "block",
-    "_key": "kc5",
-    "style": "h3",
-    "markDefs": [],
-    "children": [
-     {
-      "_type": "span",
-      "_key": "kc6",
-      "text": "Assistant Property Manager",
-      "marks": []
-     }
-    ]
-   },
-   {
-    "_type": "block",
-    "_key": "kc7",
-    "style": "normal",
-    "markDefs": [],
-    "children": [
-     {
-      "_type": "span",
-      "_key": "kc8",
-      "text": "National Development · Woburn, MA · Oct 2025 – Present",
-      "marks": []
-     }
-    ]
-   },
-   {
-    "_type": "block",
-    "_key": "kc9",
-    "style": "normal",
-    "markDefs": [],
-    "children": [
-     {
-      "_type": "span",
-      "_key": "kca",
-      "text": "Run resident, prospect and day-to-day service operations for a 200-unit Class A lease-up, with coverage at an 80-unit sister property.",
-      "marks": []
-     }
-    ],
-    "listItem": "bullet",
-    "level": 1
-   },
-   {
-    "_type": "block",
-    "_key": "kcb",
-    "style": "normal",
-    "markDefs": [],
-    "children": [
-     {
-      "_type": "span",
-      "_key": "kcc",
-      "text": "Helped lift occupancy from a 92.5% low to 97.5%, averaging 29% show-to-lease conversion.",
-      "marks": []
-     }
-    ],
-    "listItem": "bullet",
-    "level": 1
-   },
-   {
-    "_type": "block",
-    "_key": "kcd",
-    "style": "normal",
-    "markDefs": [],
-    "children": [
-     {
-      "_type": "span",
-      "_key": "kce",
-      "text": "Designed a time-bound retention campaign that secured 13 of 21 renewals (62%), and a referral campaign that produced three new leases.",
-      "marks": []
-     }
-    ],
-    "listItem": "bullet",
-    "level": 1
-   },
-   {
-    "_type": "block",
-    "_key": "kcf",
-    "style": "normal",
-    "markDefs": [],
-    "children": [
-     {
-      "_type": "span",
-      "_key": "kcg",
-      "text": "Built a 375-tag parking and access program with an automated guest-approval workflow.",
-      "marks": []
-     }
-    ],
-    "listItem": "bullet",
-    "level": 1
-   },
-   {
-    "_type": "block",
-    "_key": "kch",
-    "style": "normal",
-    "markDefs": [],
-    "children": [
-     {
-      "_type": "span",
-      "_key": "kci",
-      "text": "Lead service recovery on high-stakes resident concerns: find the underlying need, set clear expectations, and coordinate accounting, maintenance, vendors and leadership through to resolution.",
-      "marks": []
-     }
-    ],
-    "listItem": "bullet",
-    "level": 1
-   },
-   {
-    "_type": "block",
-    "_key": "kcj",
-    "style": "normal",
-    "markDefs": [],
-    "children": [
-     {
-      "_type": "span",
-      "_key": "kck",
-      "text": "Track leasing, renewals, pricing and follow-up in Yardi, YieldStar and EliseAI, and turn recurring pain points into better communication.",
-      "marks": []
-     }
-    ],
-    "listItem": "bullet",
-    "level": 1
-   },
-   {
-    "_type": "block",
-    "_key": "kcl",
-    "style": "h3",
-    "markDefs": [],
-    "children": [
-     {
-      "_type": "span",
-      "_key": "kcm",
-      "text": "Assistant Property Manager",
-      "marks": []
-     }
-    ]
-   },
+  },
+  "homeStat": {
+   "value": "62%",
+   "label": "of a renewal cohort stayed, up from the low teens.",
+   "href": "/library/renewal-strategy"
+  },
+  "callLine": "Want it built into your operation?",
+  "about": [
    {
     "_type": "block",
     "_key": "kcn",
@@ -3597,7 +3571,7 @@
      {
       "_type": "span",
       "_key": "kco",
-      "text": "The Albert Corporation · Boston, MA · Apr 2025 – Oct 2025",
+      "text": "People Facing is the business of serving people well: service delivery systems for residential and experiential teams, built from real work and free to use.",
       "marks": []
      }
     ]
@@ -3611,13 +3585,13 @@
      {
       "_type": "span",
       "_key": "kcq",
-      "text": "Supported operations and finances across 460+ condominium units in a 40-association portfolio.",
+      "text": "It’s built and written by Hosanna Unom, an operations professional with 7+ years across luxury residential, hospitality, consulting and events. She uses hospitality as a tool for business growth: finding the friction in customer touchpoints, figuring out what’s causing it, and building the processes and tools that fix it.",
       "marks": []
      }
-    ],
-    "listItem": "bullet",
-    "level": 1
-   },
+    ]
+   }
+  ],
+  "resume": [
    {
     "_type": "block",
     "_key": "kcr",
@@ -3627,44 +3601,38 @@
      {
       "_type": "span",
       "_key": "kcs",
-      "text": "Prepared budgets, variance research and board-ready reporting for trustees.",
+      "text": "Operations professional with 7+ years across luxury residential, hospitality, consulting and events. I use hospitality as a tool for business growth: finding the friction in customer touchpoints, figuring out what’s causing it, and building the processes and tools that fix it.",
       "marks": []
      }
-    ],
-    "listItem": "bullet",
-    "level": 1
+    ]
    },
    {
     "_type": "block",
     "_key": "kct",
-    "style": "normal",
+    "style": "h2",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
       "_key": "kcu",
-      "text": "Ran RFPs and RFQs for capital projects and repairs, and supervised a two-person maintenance team.",
+      "text": "Experience",
       "marks": []
      }
-    ],
-    "listItem": "bullet",
-    "level": 1
+    ]
    },
    {
     "_type": "block",
     "_key": "kcv",
-    "style": "normal",
+    "style": "h3",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
       "_key": "kcw",
-      "text": "Built Monday.com and Zapier workflows and SOPs for request ownership and vendor follow-up, cutting vendor turnaround times by 10%.",
+      "text": "Assistant Property Manager",
       "marks": []
      }
-    ],
-    "listItem": "bullet",
-    "level": 1
+    ]
    },
    {
     "_type": "block",
@@ -3675,26 +3643,26 @@
      {
       "_type": "span",
       "_key": "kcy",
-      "text": "Primary contact for resident concerns; managed board relations and ran board meetings.",
+      "text": "National Development · Woburn, MA · Oct 2025 – Present",
       "marks": []
      }
-    ],
-    "listItem": "bullet",
-    "level": 1
+    ]
    },
    {
     "_type": "block",
     "_key": "kcz",
-    "style": "h3",
+    "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
       "_key": "kd0",
-      "text": "Property Administrator",
+      "text": "Run resident, prospect and day-to-day service operations for a 200-unit Class A lease-up, with coverage at an 80-unit sister property.",
       "marks": []
      }
-    ]
+    ],
+    "listItem": "bullet",
+    "level": 1
    },
    {
     "_type": "block",
@@ -3705,10 +3673,12 @@
      {
       "_type": "span",
       "_key": "kd2",
-      "text": "Royale Company · Boston, MA · Jun 2023 – Apr 2025",
+      "text": "Helped lift occupancy from a 92.5% low to 97.5%, averaging 29% show-to-lease conversion.",
       "marks": []
      }
-    ]
+    ],
+    "listItem": "bullet",
+    "level": 1
    },
    {
     "_type": "block",
@@ -3719,7 +3689,7 @@
      {
       "_type": "span",
       "_key": "kd4",
-      "text": "Promoted from Concierge to Lead Concierge to Property Administrator across five luxury communities.",
+      "text": "Designed a time-bound retention campaign that secured 13 of 21 renewals (62%), and a referral campaign that produced three new leases.",
       "marks": []
      }
     ],
@@ -3735,7 +3705,7 @@
      {
       "_type": "span",
       "_key": "kd6",
-      "text": "Led daily administration for a 175-unit condominium; trained and scheduled up to nine staff.",
+      "text": "Built a 375-tag parking and access program with an automated guest-approval workflow.",
       "marks": []
      }
     ],
@@ -3751,7 +3721,7 @@
      {
       "_type": "span",
       "_key": "kd8",
-      "text": "Prepared owner reports, reconciled vendor invoices and kept audit-ready records.",
+      "text": "Lead service recovery on high-stakes resident concerns: find the underlying need, set clear expectations, and coordinate accounting, maintenance, vendors and leadership through to resolution.",
       "marks": []
      }
     ],
@@ -3767,7 +3737,7 @@
      {
       "_type": "span",
       "_key": "kda",
-      "text": "Wrote and updated the concierge SOP handbook and onboarded most new concierge staff.",
+      "text": "Track leasing, renewals, pricing and follow-up in Yardi, YieldStar and EliseAI, and turn recurring pain points into better communication.",
       "marks": []
      }
     ],
@@ -3777,29 +3747,27 @@
    {
     "_type": "block",
     "_key": "kdb",
-    "style": "normal",
+    "style": "h3",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
       "_key": "kdc",
-      "text": "Planned resident forums, open houses and community events.",
+      "text": "Assistant Property Manager",
       "marks": []
      }
-    ],
-    "listItem": "bullet",
-    "level": 1
+    ]
    },
    {
     "_type": "block",
     "_key": "kdd",
-    "style": "h2",
+    "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
       "_key": "kde",
-      "text": "Independent work",
+      "text": "The Albert Corporation · Boston, MA · Apr 2025 – Oct 2025",
       "marks": []
      }
     ]
@@ -3807,16 +3775,18 @@
    {
     "_type": "block",
     "_key": "kdf",
-    "style": "h3",
+    "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
       "_key": "kdg",
-      "text": "Founder & Events Lead, The Mailing List",
+      "text": "Supported operations and finances across 460+ condominium units in a 40-association portfolio.",
       "marks": []
      }
-    ]
+    ],
+    "listItem": "bullet",
+    "level": 1
    },
    {
     "_type": "block",
@@ -3827,10 +3797,12 @@
      {
       "_type": "span",
       "_key": "kdi",
-      "text": "Boston, MA · 2019 – 2025",
+      "text": "Prepared budgets, variance research and board-ready reporting for trustees.",
       "marks": []
      }
-    ]
+    ],
+    "listItem": "bullet",
+    "level": 1
    },
    {
     "_type": "block",
@@ -3841,7 +3813,7 @@
      {
       "_type": "span",
       "_key": "kdk",
-      "text": "Grew a hospitality community from 20 to 300 returning members in 24 months, without paid advertising.",
+      "text": "Ran RFPs and RFQs for capital projects and repairs, and supervised a two-person maintenance team.",
       "marks": []
      }
     ],
@@ -3857,7 +3829,7 @@
      {
       "_type": "span",
       "_key": "kdm",
-      "text": "Directed 40+ events of 100 to 600+ guests, owning venues, vendors, budgets and staffing.",
+      "text": "Built Monday.com and Zapier workflows and SOPs for request ownership and vendor follow-up, cutting vendor turnaround times by 10%.",
       "marks": []
      }
     ],
@@ -3873,7 +3845,7 @@
      {
       "_type": "span",
       "_key": "kdo",
-      "text": "Built RSVP and guest systems for 200+ sign-ups per event.",
+      "text": "Primary contact for resident concerns; managed board relations and ran board meetings.",
       "marks": []
      }
     ],
@@ -3889,7 +3861,7 @@
      {
       "_type": "span",
       "_key": "kdq",
-      "text": "Hospitality & Operations Consultant",
+      "text": "Property Administrator",
       "marks": []
      }
     ]
@@ -3903,7 +3875,7 @@
      {
       "_type": "span",
       "_key": "kds",
-      "text": "Boston, MA · 2022 – 2024",
+      "text": "Royale Company · Boston, MA · Jun 2023 – Apr 2025",
       "marks": []
      }
     ]
@@ -3917,7 +3889,7 @@
      {
       "_type": "span",
       "_key": "kdu",
-      "text": "Advised three small businesses across hospitality, food and beverage, adult care and events on service standards, loyalty and operating procedures.",
+      "text": "Promoted from Concierge to Lead Concierge to Property Administrator across five luxury communities.",
       "marks": []
      }
     ],
@@ -3933,7 +3905,7 @@
      {
       "_type": "span",
       "_key": "kdw",
-      "text": "Designed CRM and workflow automations in HubSpot, Monday.com, Zapier, Odoo and Oracle.",
+      "text": "Led daily administration for a 175-unit condominium; trained and scheduled up to nine staff.",
       "marks": []
      }
     ],
@@ -3949,7 +3921,7 @@
      {
       "_type": "span",
       "_key": "kdy",
-      "text": "Produced activations for 200 to 500+ guests, tying the guest experience to revenue and brand goals.",
+      "text": "Prepared owner reports, reconciled vendor invoices and kept audit-ready records.",
       "marks": []
      }
     ],
@@ -3959,41 +3931,45 @@
    {
     "_type": "block",
     "_key": "kdz",
-    "style": "h2",
-    "markDefs": [],
-    "children": [
-     {
-      "_type": "span",
-      "_key": "ke0",
-      "text": "Education",
-      "marks": []
-     }
-    ]
-   },
-   {
-    "_type": "block",
-    "_key": "ke1",
-    "style": "h3",
-    "markDefs": [],
-    "children": [
-     {
-      "_type": "span",
-      "_key": "ke2",
-      "text": "M.P.S., Data Analytics",
-      "marks": []
-     }
-    ]
-   },
-   {
-    "_type": "block",
-    "_key": "ke3",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
+      "_key": "ke0",
+      "text": "Wrote and updated the concierge SOP handbook and onboarded most new concierge staff.",
+      "marks": []
+     }
+    ],
+    "listItem": "bullet",
+    "level": 1
+   },
+   {
+    "_type": "block",
+    "_key": "ke1",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "ke2",
+      "text": "Planned resident forums, open houses and community events.",
+      "marks": []
+     }
+    ],
+    "listItem": "bullet",
+    "level": 1
+   },
+   {
+    "_type": "block",
+    "_key": "ke3",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
       "_key": "ke4",
-      "text": "Evidence-Based Management · Northeastern University · 2022",
+      "text": "Independent work",
       "marks": []
      }
     ]
@@ -4007,7 +3983,7 @@
      {
       "_type": "span",
       "_key": "ke6",
-      "text": "B.A., Economics",
+      "text": "Founder & Events Lead, The Mailing List",
       "marks": []
      }
     ]
@@ -4021,7 +3997,7 @@
      {
       "_type": "span",
       "_key": "ke8",
-      "text": "Pre-Law minor · Gordon College · 2018",
+      "text": "Boston, MA · 2019 – 2025",
       "marks": []
      }
     ]
@@ -4029,16 +4005,18 @@
    {
     "_type": "block",
     "_key": "ke9",
-    "style": "h2",
+    "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
       "_key": "kea",
-      "text": "Training",
+      "text": "Grew a hospitality community from 20 to 300 returning members in 24 months, without paid advertising.",
       "marks": []
      }
-    ]
+    ],
+    "listItem": "bullet",
+    "level": 1
    },
    {
     "_type": "block",
@@ -4049,7 +4027,7 @@
      {
       "_type": "span",
       "_key": "kec",
-      "text": "Project Management, Harvard ManageMentor",
+      "text": "Directed 40+ events of 100 to 600+ guests, owning venues, vendors, budgets and staffing.",
       "marks": []
      }
     ],
@@ -4065,7 +4043,7 @@
      {
       "_type": "span",
       "_key": "kee",
-      "text": "Business Marketing & SEO, Computer Systems Institute",
+      "text": "Built RSVP and guest systems for 200+ sign-ups per event.",
       "marks": []
      }
     ],
@@ -4075,13 +4053,13 @@
    {
     "_type": "block",
     "_key": "kef",
-    "style": "h2",
+    "style": "h3",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
       "_key": "keg",
-      "text": "Systems",
+      "text": "Hospitality & Operations Consultant",
       "marks": []
      }
     ]
@@ -4095,15 +4073,21 @@
      {
       "_type": "span",
       "_key": "kei",
-      "text": "CRM & workflow:",
-      "marks": [
-       "strong"
-      ]
-     },
+      "text": "Boston, MA · 2022 – 2024",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "kej",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
      {
       "_type": "span",
-      "_key": "kej",
-      "text": " Salesforce, HubSpot, EliseAI, Monday.com, Zapier, Power Automate",
+      "_key": "kek",
+      "text": "Advised three small businesses across hospitality, food and beverage, adult care and events on service standards, loyalty and operating procedures.",
       "marks": []
      }
     ],
@@ -4112,22 +4096,14 @@
    },
    {
     "_type": "block",
-    "_key": "kek",
+    "_key": "kel",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "kel",
-      "text": "Property & revenue:",
-      "marks": [
-       "strong"
-      ]
-     },
-     {
-      "_type": "span",
       "_key": "kem",
-      "text": " Yardi, YieldStar, BuildingLink, CINC Systems, Strongroom",
+      "text": "Designed CRM and workflow automations in HubSpot, Monday.com, Zapier, Odoo and Oracle.",
       "marks": []
      }
     ],
@@ -4143,6 +4119,200 @@
      {
       "_type": "span",
       "_key": "keo",
+      "text": "Produced activations for 200 to 500+ guests, tying the guest experience to revenue and brand goals.",
+      "marks": []
+     }
+    ],
+    "listItem": "bullet",
+    "level": 1
+   },
+   {
+    "_type": "block",
+    "_key": "kep",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "keq",
+      "text": "Education",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "ker",
+    "style": "h3",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "kes",
+      "text": "M.P.S., Data Analytics",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "ket",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "keu",
+      "text": "Evidence-Based Management · Northeastern University · 2022",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "kev",
+    "style": "h3",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "kew",
+      "text": "B.A., Economics",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "kex",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "key",
+      "text": "Pre-Law minor · Gordon College · 2018",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "kez",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "kf0",
+      "text": "Training",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "kf1",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "kf2",
+      "text": "Project Management, Harvard ManageMentor",
+      "marks": []
+     }
+    ],
+    "listItem": "bullet",
+    "level": 1
+   },
+   {
+    "_type": "block",
+    "_key": "kf3",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "kf4",
+      "text": "Business Marketing & SEO, Computer Systems Institute",
+      "marks": []
+     }
+    ],
+    "listItem": "bullet",
+    "level": 1
+   },
+   {
+    "_type": "block",
+    "_key": "kf5",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "kf6",
+      "text": "Systems",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "kf7",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "kf8",
+      "text": "CRM & workflow:",
+      "marks": [
+       "strong"
+      ]
+     },
+     {
+      "_type": "span",
+      "_key": "kf9",
+      "text": " Salesforce, HubSpot, EliseAI, Monday.com, Zapier, Power Automate",
+      "marks": []
+     }
+    ],
+    "listItem": "bullet",
+    "level": 1
+   },
+   {
+    "_type": "block",
+    "_key": "kfa",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "kfb",
+      "text": "Property & revenue:",
+      "marks": [
+       "strong"
+      ]
+     },
+     {
+      "_type": "span",
+      "_key": "kfc",
+      "text": " Yardi, YieldStar, BuildingLink, CINC Systems, Strongroom",
+      "marks": []
+     }
+    ],
+    "listItem": "bullet",
+    "level": 1
+   },
+   {
+    "_type": "block",
+    "_key": "kfd",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "kfe",
       "text": "Analytics:",
       "marks": [
        "strong"
@@ -4150,7 +4320,7 @@
      },
      {
       "_type": "span",
-      "_key": "kep",
+      "_key": "kff",
       "text": " Excel, Power BI, Tableau, Google Analytics, R",
       "marks": []
      }
@@ -4160,13 +4330,13 @@
    },
    {
     "_type": "block",
-    "_key": "keq",
+    "_key": "kfg",
     "style": "h2",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "ker",
+      "_key": "kfh",
       "text": "Also",
       "marks": []
      }
@@ -4174,13 +4344,13 @@
    },
    {
     "_type": "block",
-    "_key": "kes",
+    "_key": "kfi",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "ket",
+      "_key": "kfj",
       "text": "Tech Compliance Co-op, HubSpot · 2021",
       "marks": []
      }
@@ -4190,13 +4360,13 @@
    },
    {
     "_type": "block",
-    "_key": "keu",
+    "_key": "kfk",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "kev",
+      "_key": "kfl",
       "text": "Programs Assistant, Harvard Negotiation & Mediation Clinic · 2018–2019",
       "marks": []
      }
@@ -4206,13 +4376,13 @@
    },
    {
     "_type": "block",
-    "_key": "kew",
+    "_key": "kfm",
     "style": "normal",
     "markDefs": [],
     "children": [
      {
       "_type": "span",
-      "_key": "kex",
+      "_key": "kfn",
       "text": "Hospitality operations, Boston restaurants · 2017–2022",
       "marks": []
      }
@@ -4226,7 +4396,7 @@
   "libraryPage": {
    "eyebrow": "Explore",
    "title": "The Library",
-   "line": "Resources, tools and ideas across service and everyday hospitality."
+   "line": "Every case study, essay, tool and kit, in one place."
   },
   "caseStudiesPage": {
    "eyebrow": "Service delivery systems",
@@ -4235,8 +4405,8 @@
   },
   "toolsPage": {
    "eyebrow": "Use",
-   "title": "Tools & apps",
-   "line": "Practical tools to diagnose, design, plan and deliver better experiences."
+   "title": "Tools & demos",
+   "line": "Working tools and demos built from the playbooks. Free to use."
   },
   "templatesPage": {
    "eyebrow": "Customize",
@@ -4255,13 +4425,11 @@
   },
   "navLabels": {
    "home": "Home",
-   "systems": "Service systems",
-   "care": "Care & gathering",
+   "residential": "Residential",
+   "gatherings": "Gatherings",
+   "kits": "Kits",
    "library": "Library",
-   "caseStudies": "Case studies",
-   "tools": "Tools & apps",
-   "templates": "Templates",
-   "videos": "Videos",
+   "tools": "Tools & demos",
    "saved": "Saved"
   },
   "sectionNames": {
@@ -4276,6 +4444,6 @@
    "recentlyAdded": "Recently added"
   },
   "unfinishedMessage": "This is being built carefully, one piece at a time. Save it and it’ll be waiting for you here when it’s ready.",
-  "seoDescription": "A hospitality suite exploring better service delivery systems at both the macro and micro scale."
+  "seoDescription": "The business of serving people well: service delivery systems for residential and experiential teams, free to use."
  }
 }

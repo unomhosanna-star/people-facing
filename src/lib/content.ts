@@ -45,6 +45,9 @@ export type Settings = {
   heroImage?: Image
   systemsCard?: {eyebrow?: string; headline?: string; line?: string; image?: Image}
   careCard?: {eyebrow?: string; headline?: string; line?: string; image?: Image}
+  kitsCard?: {eyebrow?: string; headline?: string; line?: string; image?: Image}
+  homeStat?: {value?: string; label?: string; href?: string}
+  callLine?: string
   announcement?: string
   about?: any[]
   resume?: any[]

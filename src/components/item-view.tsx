@@ -29,7 +29,7 @@ export function ItemView({item, inModal = false, unfinishedMessage}: {item: Item
         <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-sm text-ink-soft">
           <Link href="/library" className="hover:text-oxblood">Library</Link>
           <span>/</span>
-          <Link href={item.side === 'care' ? '/care' : '/systems'} className="hover:text-oxblood">{side?.short}</Link>
+          <Link href={item.kind === 'product' ? '/kits' : (side?.href ?? '/library')} className="hover:text-oxblood">{item.kind === 'product' ? 'Kits' : side?.short}</Link>
         </nav>
       )}
 

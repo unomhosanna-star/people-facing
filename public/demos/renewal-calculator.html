@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Renewal offer calculator · People Facing</title>
+<style>
+  :root { --cream:#F5EFE6; --paper:#FBF8F3; --line:#E2DACD; --stone:#D9D4CB; --ink:#292421; --soft:#5E5650; --ox:#680E24; --blush:#EFE1DE; --cobalt:#1333FF; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .serif { font-family: "Newsreader", Georgia, "Times New Roman", serif; font-weight: 300; letter-spacing: -0.02em; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 24px 40px; display: flex; flex-direction: column; gap: 22px; }
+  .eyebrow { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: var(--ox); margin: 0; }
+  h1 { margin: 4px 0 6px; font-size: clamp(30px, 4.4vw, 42px); line-height: 1.05; }
+  .lede { margin: 0; color: var(--soft); max-width: 640px; }
+  .formula { margin-top: 10px; display: inline-block; background: var(--blush); color: var(--ox); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: stretch; }
+  .inputs { flex: 1 1 320px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--soft); }
+  label.wide { grid-column: 1 / -1; }
+  input { border: 1px solid var(--stone); border-radius: 10px; background: #fff; padding: 10px 12px; font: inherit; font-size: 16px; color: var(--ink); min-height: 44px; width: 100%; }
+  input:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+  .hint { font-size: 12px; color: var(--soft); }
+  .result { flex: 1 1 300px; background: var(--ink); color: var(--cream); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .result p { margin: 0; }
+  .muted { color: #D9D4CB; font-size: 13px; }
+  .big { font-size: 40px; line-height: 1.1; }
+  .huge { font-size: 56px; line-height: 1; }
+  .split { border-top: 1px solid #4A423D; padding-top: 16px; }
+  .total { color: #D9D4CB; font-size: 14px; margin-top: 6px; }
+  .note { font-size: 13px; color: var(--soft); max-width: 720px; margin: 0; }
+  @media (max-width: 420px) { .inputs { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <p class="eyebrow">From the renewal playbook</p>
+    <h1 class="serif">Renewal offer calculator</h1>
+    <p class="lede">If an offer prevents a single move-out, it pays for itself. This shows how far you can go per lease before it doesn’t.</p>
+    <span class="formula">Most per lease = one move-out ÷ leases in the cohort</span>
+  </div>
+
+  <div class="row">
+    <form class="inputs" aria-label="Your numbers" onsubmit="return false">
+      <label>Monthly rent ($)<input id="rent" type="number" min="0" step="50" value="2400" inputmode="decimal"></label>
+      <label>Weeks vacant<input id="weeks" type="number" min="0" step="1" value="4" inputmode="decimal"></label>
+      <label>Unit turn ($)<input id="turn" type="number" min="0" step="50" value="1500" inputmode="decimal"><span class="hint">Paint, cleaning, repairs</span></label>
+      <label>Re-leasing ($)<input id="lease" type="number" min="0" step="50" value="800" inputmode="decimal"><span class="hint">Marketing, concessions, staff time</span></label>
+      <label class="wide">Leases in the cohort<input id="cohort" type="number" min="1" step="1" value="21" inputmode="numeric"></label>
+    </form>
+
+    <section class="result" aria-live="polite" aria-label="Result">
+      <div>
+        <p class="muted">One move-out costs about</p>
+        <p class="serif big" id="moveOut">$0</p>
+      </div>
+      <div class="split">
+        <p class="muted">So you can offer up to</p>
+        <p class="serif huge" id="perLease">$0</p>
+        <p class="total">per lease, about <span id="pct">0%</span> of a month’s rent.</p>
+        <p class="total">If every resident accepts, the whole offer costs <span id="all">$0</span>, the same as one move-out.</p>
+      </div>
+    </section>
+  </div>
+
+  <p class="note">The vacancy cost uses 4.33 weeks per month. A one-time concession like this can protect the planned rent increase while the offer does the persuading. Measure intent before and after, so you know what the offer actually changed.</p>
+</main>
+<script>
+  var ids = ['rent', 'weeks', 'turn', 'lease', 'cohort'];
+  var money = function (x) { return '$' + Math.round(x).toLocaleString('en-US'); };
+  var num = function (id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v > 0 ? v : 0; };
+  function update() {
+    var rent = num('rent'), cohort = num('cohort');
+    var moveOut = rent * num('weeks') / 4.33 + num('turn') + num('lease');
+    var per = cohort > 0 ? moveOut / cohort : 0;
+    document.getElementById('moveOut').textContent = money(moveOut);
+    document.getElementById('perLease').textContent = money(per);
+    document.getElementById('pct').textContent = rent > 0 ? Math.round(per / rent * 100) + '%' : '—';
+    document.getElementById('all').textContent = money(per * cohort);
+  }
+  ids.forEach(function (id) { document.getElementById(id).addEventListener('input', update); });
+  update();
+</script>
+</body>
+</html>

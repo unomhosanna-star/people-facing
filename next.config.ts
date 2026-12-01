@@ -21,6 +21,9 @@ const nextConfig: NextConfig = {
       {source: '/curbwyse-demo.html', destination: '/library/curbwyse', permanent: true},
       {source: '/resume.html', destination: '/resume', permanent: true},
       {source: '/index.html', destination: '/', permanent: true},
+      // The two paths were renamed.
+      {source: '/systems', destination: '/residential', permanent: true},
+      {source: '/care', destination: '/gatherings', permanent: true},
     ]
   },
 }

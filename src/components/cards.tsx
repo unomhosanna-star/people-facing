@@ -36,9 +36,9 @@ export function ItemCard({item, size = 'md', priority = false}: {item: ItemSumma
     )
   } else if (item.kind === 'caseStudy' && h) {
     visual = (
-      <div className="flex h-full flex-col justify-end bg-oxblood p-5 text-cream">
-        <span className="font-serif text-[clamp(2.6rem,4vw,3.6rem)] leading-none">{h.value}</span>
-        <span className="mt-2 max-w-[22ch] text-[0.82rem] leading-snug text-cream/80">{h.label}</span>
+      <div className="flex h-full flex-col justify-end bg-blush p-5 text-oxblood">
+        <span className="font-serif text-[clamp(2.6rem,4vw,3.6rem)] font-light leading-none">{h.value}</span>
+        <span className="mt-2 max-w-[24ch] text-[0.82rem] leading-snug text-ink-soft">{h.label}</span>
       </div>
     )
   } else if (item.kind === 'tool' || item.kind === 'build') {

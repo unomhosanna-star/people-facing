@@ -11,23 +11,16 @@ export const KINDS = [
   {value: 'template', label: 'Template', plural: 'Templates', verb: 'Customize'},
   {value: 'gathering', label: 'Gathering', plural: 'Gatherings', verb: 'Explore'},
   {value: 'recipe', label: 'Recipe', plural: 'Recipes', verb: 'Cook'},
-  {value: 'product', label: 'Product', plural: 'Products', verb: 'Shop'},
+  {value: 'product', label: 'Kit', plural: 'Kits', verb: 'Use'},
   {value: 'resource', label: 'Resource', plural: 'Resources', verb: 'Open'},
 ] as const
 
 export type Kind = (typeof KINDS)[number]['value']
 
 export const SIDES = [
-  {
-    value: 'systems',
-    label: 'Service delivery systems',
-    short: 'Service systems',
-  },
-  {
-    value: 'care',
-    label: 'Care, gatherings & everyday hospitality',
-    short: 'Care & gathering',
-  },
+  // The stored values stay the same so existing dashboard content keeps working.
+  {value: 'systems', label: 'Residential', short: 'Residential', href: '/residential'},
+  {value: 'care', label: 'Gatherings', short: 'Gatherings', href: '/gatherings'},
 ] as const
 
 export type Side = (typeof SIDES)[number]['value']
@@ -44,3 +37,5 @@ export type Status = (typeof STATUSES)[number]['value']
 export const kindLabel = (k?: string) => KINDS.find((x) => x.value === k)?.label ?? 'Resource'
 export const kindVerb = (k?: string) => KINDS.find((x) => x.value === k)?.verb ?? 'Open'
 export const statusLabel = (s?: string) => STATUSES.find((x) => x.value === s)?.label ?? ''
+
+export const sideHref = (side?: string) => SIDES.find((x) => x.value === side)?.href ?? '/library'

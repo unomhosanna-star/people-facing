@@ -8,8 +8,8 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://hosannaunom.com'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: {default: 'People Facing — A hospitality suite', template: '%s · People Facing'},
-  description: 'A hospitality suite exploring better service delivery systems at both the macro and micro scale.',
+  title: {default: 'People Facing — The business of serving people well', template: '%s · People Facing'},
+  description: 'Service delivery systems for residential and experiential teams, built from real work and free to use.',
   openGraph: {siteName: 'People Facing', type: 'website', images: ['/og.png']},
   twitter: {card: 'summary_large_image'},
   icons: {icon: '/favicon.svg'},

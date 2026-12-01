@@ -133,7 +133,7 @@ order.forEach((slug, idx) => {
     kind: isEssay ? 'essay' : 'caseStudy',
     title: m.title,
     slug: {_type: 'slug', current: slug},
-    side: 'systems',
+    side: slug === 'the-mailing-list' ? 'care' : 'systems',
     summary: m.summary,
     status: 'live',
     publishedAt: dates[slug],
@@ -177,14 +177,58 @@ docs.push({
   ],
 })
 
+// Tool: the renewal offer calculator, hosted as a small app in /public/demos.
+docs.push({
+  _id: 'item-renewal-calculator',
+  _type: 'item',
+  kind: 'tool',
+  title: 'Renewal offer calculator',
+  slug: {_type: 'slug', current: 'renewal-calculator'},
+  side: 'systems',
+  summary: 'How much can you offer per lease before it costs more than a move-out? The math from the renewal playbook, ready to use.',
+  status: 'live',
+  publishedAt: '2026-12-01T12:00:00Z',
+  featured: true,
+  order: 7,
+  tags: ['Tool', 'Renewals', 'Retention'],
+  embedUrl: '/demos/renewal-calculator',
+  cta: {label: 'Open the calculator in a new tab', url: '/demos/renewal-calculator'},
+  access: 'free',
+  related: [{_key: key(), _type: 'reference', _ref: 'item-renewal-strategy'}],
+  body: [
+    block('normal', [{text: {content: 'The most you can offer per lease is what one move-out costs, divided by the leases in the cohort. If the offer prevents a single move-out, it pays for itself. The reasoning is in the '}}, {text: {content: 'renewal case study', link: {url: '/library/renewal-strategy'}}}, {text: {content: '.'}}]),
+  ],
+})
+
+// Kit: the Sympathy Kit
+docs.push({
+  _id: 'item-sympathy-kit',
+  _type: 'item',
+  kind: 'product',
+  title: 'The Sympathy Kit',
+  slug: {_type: 'slug', current: 'sympathy-kit'},
+  side: 'care',
+  summary: 'Flowers to set down, something to share, and a handwritten note from someone who knew them. For care and property teams.',
+  status: 'live',
+  publishedAt: '2026-11-30T12:00:00Z',
+  featured: true,
+  order: 8,
+  tags: ['Kit', 'Care teams', 'Property teams'],
+  cover: {_type: 'image', _seedSrc: '/seed/calla.jpg', alt: 'A single burgundy calla lily against a warm wall'},
+  access: 'free',
+  body: htmlToPT(`<p>A small, repeatable way to show up for a family in the first days of grief, without every gesture becoming a project.</p>
+<h2>What’s in it</h2>
+<ul><li>Flowers in a jar, ready to set down. No vase, no arranging.</li><li>Something to share with whoever stops by. Nothing to prepare.</li><li>A handwritten note from the people who knew them.</li><li>One personal detail: a favourite flower or treat, and one true sentence.</li></ul>
+<h2>How it works</h2>
+<p>The core never changes: flowers, food to put out, and a note. The family’s circumstances decide the extras: coffee if visitors are expected, a gift card if not. Memory decides the personal detail.</p>
+<h2>The note</h2>
+<p>Dear [Family name], we were so sorry to hear about [Name]. We’ll always remember [one true sentence]. We brought a few things for you to enjoy or share in the days ahead. We’re thinking of you all. With sympathy, [Caregiver names] and the [Agency] team.</p>`),
+})
+
 // In development: honest placeholders, shown with their status.
 const upcoming = [
-  ['service-request-diagnostic', 'Service Request Diagnostic', 'tool', 'systems', 'inDevelopment', 'Assess, organize and improve how service requests move from intake to resolution.', '/seed/anthurium.jpg'],
-  ['recipe-builder', 'Hosting Recipe Builder', 'tool', 'care', 'inDevelopment', 'Tell it what food you have and who’s coming, and get recipes and ideas for hosting them.', '/seed/lemons.jpg'],
-  ['invitation-designs', 'Invitation Designs', 'template', 'care', 'comingSoon', 'Invitations and small programs for gatherings, ready to copy and make your own.', '/seed/calla.jpg'],
-  ['conversation-cards', 'Conversation Cards', 'resource', 'care', 'comingSoon', 'Conversation starters for small gatherings, to print or keep on the table.', null],
-  ['gathering-ideas', 'Gathering Ideas', 'gathering', 'care', 'comingSoon', 'Ideas for gatherings, from a quiet supper to a full house.', '/seed/orchids.jpg'],
-  ['hospitality-kits', 'Hospitality Kits', 'product', 'care', 'comingSoon', 'Small, considered kits for guests: the things people need and rarely think to ask for.', null],
+  ['service-request-diagnostic', 'Service Request Diagnostic', 'tool', 'systems', 'inDevelopment', 'Assess, organize and improve how service requests move from intake to resolution.', null],
+  ['faithworks', 'FaithWorks', 'caseStudy', 'care', 'inDevelopment', 'Supporting growth in a faith community. Written up as it happens.', null],
 ]
 upcoming.forEach(([slug, title, kind, side, status, summary, img], i) => {
   const d = {
@@ -209,38 +253,46 @@ upcoming.forEach(([slug, title, kind, side, status, summary, img], i) => {
 const settings = {
   _id: 'settings',
   _type: 'settings',
-  eyebrow: 'A hospitality suite',
+  eyebrow: 'The business of serving people well',
   headline: 'Better service for better outcomes.',
-  subline: 'Exploring service delivery systems at both the macro and micro scale.',
-  heroImage: {_type: 'image', _seedSrc: '/seed/calla.jpg'},
+  subline: 'Service delivery systems for residential and experiential teams, built from real work and free to use.',
+  heroImage: {_type: 'image', _seedSrc: '/seed/anthurium.jpg'},
   systemsCard: {
-    eyebrow: 'Service delivery systems',
-    headline: 'Hospitality is people-facing.',
-    line: 'The systems behind it should be too.',
+    eyebrow: 'Residential',
+    headline: 'For property teams, from move-in day to renewal.',
+    line: 'Systems that hold up on an ordinary Tuesday, not just on a good day. Each one comes from real work in a 200-unit community.',
     image: {_type: 'image', _seedSrc: '/seed/stair.jpg'},
   },
   careCard: {
-    eyebrow: 'Care, gatherings & everyday hospitality',
-    headline: 'Tools and ideas for showing people they were considered.',
-    line: 'We’re all here to make each other’s lives better.',
-    image: {_type: 'image', _seedSrc: '/seed/lemons.jpg'},
+    eyebrow: 'Gatherings',
+    headline: 'For communities that run on more than goodwill.',
+    line: 'How people find each other, show up and keep coming back.',
+    image: {_type: 'image', _seedSrc: '/seed/orchids.jpg'},
   },
+  kitsCard: {
+    eyebrow: 'Kits',
+    headline: 'Ready-made moments, with a free guide.',
+    line: 'Kits any team that looks after people can use as they are, or make themselves.',
+    image: {_type: 'image', _seedSrc: '/seed/calla.jpg'},
+  },
+  homeStat: {value: '62%', label: 'of a renewal cohort stayed, up from the low teens.', href: '/library/renewal-strategy'},
+  callLine: 'Want it built into your operation?',
   about: [
-    block('normal', [{text: {content: 'People Facing is a hospitality suite exploring better service delivery systems, at the scale of an organization and at the scale of a dinner table.'}}]),
+    block('normal', [{text: {content: 'People Facing is the business of serving people well: service delivery systems for residential and experiential teams, built from real work and free to use.'}}]),
     block('normal', [{text: {content: 'It’s built and written by Hosanna Unom, an operations professional with 7+ years across luxury residential, hospitality, consulting and events. She uses hospitality as a tool for business growth: finding the friction in customer touchpoints, figuring out what’s causing it, and building the processes and tools that fix it.'}}]),
   ],
   resume: htmlToPT(RESUME),
   linkedin: 'https://www.linkedin.com/in/hosannaunom',
   email: 'unomhosanna@gmail.com',
-  libraryPage: {eyebrow: 'Explore', title: 'The Library', line: 'Resources, tools and ideas across service and everyday hospitality.'},
+  libraryPage: {eyebrow: 'Explore', title: 'The Library', line: 'Every case study, essay, tool and kit, in one place.'},
   caseStudiesPage: {eyebrow: 'Service delivery systems', title: 'Case studies', line: 'Real problems, how they were solved, and the playbooks that came out of them.'},
-  toolsPage: {eyebrow: 'Use', title: 'Tools & apps', line: 'Practical tools to diagnose, design, plan and deliver better experiences.'},
+  toolsPage: {eyebrow: 'Use', title: 'Tools & demos', line: 'Working tools and demos built from the playbooks. Free to use.'},
   templatesPage: {eyebrow: 'Customize', title: 'Templates', line: 'Invitations, programs, cards and printables to copy and make your own.'},
   videosPage: {eyebrow: 'Watch', title: 'Videos', line: 'Short lessons, field notes and systems perspectives.'},
   savedPage: {eyebrow: 'Yours', title: 'Saved', line: 'Everything you’ve bookmarked, kept in this browser.'},
   navLabels: {
-    home: 'Home', systems: 'Service systems', care: 'Care & gathering', library: 'Library',
-    caseStudies: 'Case studies', tools: 'Tools & apps', templates: 'Templates', videos: 'Videos', saved: 'Saved',
+    home: 'Home', residential: 'Residential', gatherings: 'Gatherings', kits: 'Kits', library: 'Library',
+    tools: 'Tools & demos', saved: 'Saved',
   },
   sectionNames: {
     systemsCaseStudies: 'Case studies',
@@ -254,7 +306,7 @@ const settings = {
     recentlyAdded: 'Recently added',
   },
   unfinishedMessage: 'This is being built carefully, one piece at a time. Save it and it’ll be waiting for you here when it’s ready.',
-  seoDescription: 'A hospitality suite exploring better service delivery systems at both the macro and micro scale.',
+  seoDescription: 'The business of serving people well: service delivery systems for residential and experiential teams, free to use.',
 }
 
 mkdirSync('src/content', {recursive: true})
