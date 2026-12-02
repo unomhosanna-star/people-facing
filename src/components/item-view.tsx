@@ -40,7 +40,7 @@ export function ItemView({item, inModal = false, unfinishedMessage}: {item: Item
           <StatusPill status={item.status} />
           {item.publishedAt && !unfinished && <span className="ml-1 text-sm text-ink-soft">{fmtDate(item.publishedAt)}</span>}
         </div>
-        <h1 className={`max-w-[20ch] text-[clamp(1.9rem,4vw,3.2rem)] font-light leading-[1.04] ${isEssay ? 'italic' : ''}`}>{item.title}</h1>
+        <h1 className={`max-w-[22ch] text-[clamp(1.9rem,4vw,3rem)] leading-[1.06] ${isEssay ? 'italic' : ''}`}>{item.title}</h1>
         {item.summary && <p className="mt-4 max-w-[62ch] text-[1rem] leading-relaxed text-ink-soft">{item.summary}</p>}
 
         <div className="mt-7 flex flex-wrap items-center gap-2.5">
@@ -72,7 +72,7 @@ export function ItemView({item, inModal = false, unfinishedMessage}: {item: Item
       {(facts.length > 0 || item.highlights?.length) && (
         <section className="mt-10 animate-rise [animation-delay:120ms]">
           {facts.length > 0 && (
-            <dl className="grid grid-cols-2 gap-x-8 gap-y-4 border-y border-line py-5 sm:grid-cols-4">
+            <dl className="grid grid-cols-2 gap-x-8 gap-y-4 border-y border-rule py-5 sm:grid-cols-4">
               {facts.map(([k, v]) => (
                 <div key={k}>
                   <dt className="eyebrow text-ink-soft">{k}</dt>
@@ -84,7 +84,7 @@ export function ItemView({item, inModal = false, unfinishedMessage}: {item: Item
           {item.highlights?.length ? (
             <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
               {item.highlights.map((h, i) => (
-                <div key={h._key ?? i} className={`rounded-[14px] p-5 ${i === 0 ? 'bg-oxblood text-cream' : 'border border-line bg-paper'}`}>
+                <div key={h._key ?? i} className={`rounded-[2px] p-5 ${i === 0 ? 'bg-oxblood text-cream' : 'border border-rule bg-panel'}`}>
                   <div className="font-serif text-[clamp(1.5rem,2.6vw,2.1rem)] font-light leading-none">{h.value}</div>
                   <div className={`mt-3 text-[0.85rem] leading-snug ${i === 0 ? 'text-cream/80' : 'text-ink-soft'}`}>{h.label}</div>
                 </div>
@@ -96,7 +96,7 @@ export function ItemView({item, inModal = false, unfinishedMessage}: {item: Item
 
       {/* Cover */}
       {cover && !item.embedUrl && !video && (
-        <figure className="mt-10 overflow-hidden rounded-[18px] border border-line animate-fade">
+        <figure className="mt-10 overflow-hidden rounded-[2px] border border-rule animate-fade">
           <img src={cover} alt={item.cover?.alt || ''} className="max-h-[560px] w-full object-cover" />
         </figure>
       )}
@@ -105,7 +105,7 @@ export function ItemView({item, inModal = false, unfinishedMessage}: {item: Item
       {video && (
         <div className="mt-10">
           {isDirectVideo(video) || item.video?.fileUrl ? (
-            <video src={video} controls playsInline className="w-full rounded-[18px] border border-line bg-ink" poster={cover || undefined} />
+            <video src={video} controls playsInline className="w-full rounded-[2px] border border-rule bg-ink" poster={cover || undefined} />
           ) : toEmbed(video).kind === 'video' ? (
             <Embed url={video} title={item.title} />
           ) : (
@@ -131,7 +131,7 @@ export function ItemView({item, inModal = false, unfinishedMessage}: {item: Item
 
       {/* Not finished yet */}
       {unfinished && !item.body?.length && (
-        <div className="mt-10 grid gap-6 rounded-[18px] border border-dashed border-stone bg-paper p-7 sm:grid-cols-[1fr_auto] sm:items-center">
+        <div className="mt-10 grid gap-6 rounded-[2px] border border-dashed border-stone bg-panel p-7 sm:grid-cols-[1fr_auto] sm:items-center">
           <div>
             <p className="eyebrow text-cobalt">{item.status === 'inDevelopment' ? 'In development' : 'Coming soon'}</p>
             <p className="mt-2 max-w-[52ch] font-serif text-2xl leading-snug">
@@ -149,7 +149,7 @@ export function ItemView({item, inModal = false, unfinishedMessage}: {item: Item
             <aside className="hidden lg:block">
               <div className="sticky top-24">
                 <p className="eyebrow mb-3 text-ink-soft">On this page</p>
-                <ol className="space-y-2 border-l border-line text-sm">
+                <ol className="space-y-2 border-l border-rule text-sm">
                   {toc.map((t) => (
                     <li key={t.id}>
                       <a href={`#${t.id}`} className="-ml-px block border-l border-transparent pl-3 text-ink-soft hover:border-oxblood hover:text-oxblood">
@@ -181,7 +181,7 @@ export function ItemView({item, inModal = false, unfinishedMessage}: {item: Item
 
       {/* Related */}
       {item.related?.length ? (
-        <section className="mt-16 border-t border-line pt-8">
+        <section className="mt-16 border-t border-rule pt-8">
           <h2 className="mb-5 text-2xl">Related in the suite</h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {item.related.map((r) => (
